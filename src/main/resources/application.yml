@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: ai-code-helper
+  profiles:
+    active: local
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+langchain4j:
+  community:
+    dashscope:
+      chat-model:
+        model-name: qwen-max
+        api-key: sk-db3e7be237024799867ad2bd96401e3a
+      embedding-model:
+        model-name: text-embedding-v4
+        api-key: sk-db3e7be237024799867ad2bd96401e3a
+      streaming-chat-model:
+        model-name: qwen-max
+        api-key: sk-db3e7be237024799867ad2bd96401e3a
+bigmodel:
+    api-key: 2e8e730cb01f48c1942b69e1d210f614.eocTvqieXUQ3p6aO
+
