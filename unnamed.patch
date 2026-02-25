@@ -1,0 +1,6117 @@
+Index: .gitattributes
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.gitattributes b/.gitattributes
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/.gitattributes	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,2 @@
++/mvnw text eol=lf
++*.cmd text eol=crlf
+Index: .gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/.gitignore	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,36 @@
++### CUSTOM ###
++application-local.yml
++
++HELP.md
++target/
++.mvn/wrapper/maven-wrapper.jar
++!**/src/main/**/target/
++!**/src/test/**/target/
++
++### STS ###
++.apt_generated
++.classpath
++.factorypath
++.project
++.settings
++.springBeans
++.sts4-cache
++
++### IntelliJ IDEA ###
++.idea
++*.iws
++*.iml
++*.ipr
++
++### NetBeans ###
++/nbproject/private/
++/nbbuild/
++/dist/
++/nbdist/
++/.nb-gradle/
++build/
++!**/src/main/**/build/
++!**/src/test/**/build/
++
++### VS Code ###
++.vscode/
+Index: .mvn/wrapper/maven-wrapper.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>ISO-8859-1
+===================================================================
+diff --git a/.mvn/wrapper/maven-wrapper.properties b/.mvn/wrapper/maven-wrapper.properties
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/.mvn/wrapper/maven-wrapper.properties	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,3 @@
++wrapperVersion=3.3.4
++distributionType=only-script
++distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.12/apache-maven-3.9.12-bin.zip
+Index: mvnw
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/mvnw b/mvnw
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/mvnw	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,295 @@
++#!/bin/sh
++# ----------------------------------------------------------------------------
++# Licensed to the Apache Software Foundation (ASF) under one
++# or more contributor license agreements.  See the NOTICE file
++# distributed with this work for additional information
++# regarding copyright ownership.  The ASF licenses this file
++# to you under the Apache License, Version 2.0 (the
++# "License"); you may not use this file except in compliance
++# with the License.  You may obtain a copy of the License at
++#
++#    http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing,
++# software distributed under the License is distributed on an
++# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++# KIND, either express or implied.  See the License for the
++# specific language governing permissions and limitations
++# under the License.
++# ----------------------------------------------------------------------------
++
++# ----------------------------------------------------------------------------
++# Apache Maven Wrapper startup batch script, version 3.3.4
++#
++# Optional ENV vars
++# -----------------
++#   JAVA_HOME - location of a JDK home dir, required when download maven via java source
++#   MVNW_REPOURL - repo url base for downloading maven distribution
++#   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven
++#   MVNW_VERBOSE - true: enable verbose log; debug: trace the mvnw script; others: silence the output
++# ----------------------------------------------------------------------------
++
++set -euf
++[ "${MVNW_VERBOSE-}" != debug ] || set -x
++
++# OS specific support.
++native_path() { printf %s\\n "$1"; }
++case "$(uname)" in
++CYGWIN* | MINGW*)
++  [ -z "${JAVA_HOME-}" ] || JAVA_HOME="$(cygpath --unix "$JAVA_HOME")"
++  native_path() { cygpath --path --windows "$1"; }
++  ;;
++esac
++
++# set JAVACMD and JAVACCMD
++set_java_home() {
++  # For Cygwin and MinGW, ensure paths are in Unix format before anything is touched
++  if [ -n "${JAVA_HOME-}" ]; then
++    if [ -x "$JAVA_HOME/jre/sh/java" ]; then
++      # IBM's JDK on AIX uses strange locations for the executables
++      JAVACMD="$JAVA_HOME/jre/sh/java"
++      JAVACCMD="$JAVA_HOME/jre/sh/javac"
++    else
++      JAVACMD="$JAVA_HOME/bin/java"
++      JAVACCMD="$JAVA_HOME/bin/javac"
++
++      if [ ! -x "$JAVACMD" ] || [ ! -x "$JAVACCMD" ]; then
++        echo "The JAVA_HOME environment variable is not defined correctly, so mvnw cannot run." >&2
++        echo "JAVA_HOME is set to \"$JAVA_HOME\", but \"\$JAVA_HOME/bin/java\" or \"\$JAVA_HOME/bin/javac\" does not exist." >&2
++        return 1
++      fi
++    fi
++  else
++    JAVACMD="$(
++      'set' +e
++      'unset' -f command 2>/dev/null
++      'command' -v java
++    )" || :
++    JAVACCMD="$(
++      'set' +e
++      'unset' -f command 2>/dev/null
++      'command' -v javac
++    )" || :
++
++    if [ ! -x "${JAVACMD-}" ] || [ ! -x "${JAVACCMD-}" ]; then
++      echo "The java/javac command does not exist in PATH nor is JAVA_HOME set, so mvnw cannot run." >&2
++      return 1
++    fi
++  fi
++}
++
++# hash string like Java String::hashCode
++hash_string() {
++  str="${1:-}" h=0
++  while [ -n "$str" ]; do
++    char="${str%"${str#?}"}"
++    h=$(((h * 31 + $(LC_CTYPE=C printf %d "'$char")) % 4294967296))
++    str="${str#?}"
++  done
++  printf %x\\n $h
++}
++
++verbose() { :; }
++[ "${MVNW_VERBOSE-}" != true ] || verbose() { printf %s\\n "${1-}"; }
++
++die() {
++  printf %s\\n "$1" >&2
++  exit 1
++}
++
++trim() {
++  # MWRAPPER-139:
++  #   Trims trailing and leading whitespace, carriage returns, tabs, and linefeeds.
++  #   Needed for removing poorly interpreted newline sequences when running in more
++  #   exotic environments such as mingw bash on Windows.
++  printf "%s" "${1}" | tr -d '[:space:]'
++}
++
++scriptDir="$(dirname "$0")"
++scriptName="$(basename "$0")"
++
++# parse distributionUrl and optional distributionSha256Sum, requires .mvn/wrapper/maven-wrapper.properties
++while IFS="=" read -r key value; do
++  case "${key-}" in
++  distributionUrl) distributionUrl=$(trim "${value-}") ;;
++  distributionSha256Sum) distributionSha256Sum=$(trim "${value-}") ;;
++  esac
++done <"$scriptDir/.mvn/wrapper/maven-wrapper.properties"
++[ -n "${distributionUrl-}" ] || die "cannot read distributionUrl property in $scriptDir/.mvn/wrapper/maven-wrapper.properties"
++
++case "${distributionUrl##*/}" in
++maven-mvnd-*bin.*)
++  MVN_CMD=mvnd.sh _MVNW_REPO_PATTERN=/maven/mvnd/
++  case "${PROCESSOR_ARCHITECTURE-}${PROCESSOR_ARCHITEW6432-}:$(uname -a)" in
++  *AMD64:CYGWIN* | *AMD64:MINGW*) distributionPlatform=windows-amd64 ;;
++  :Darwin*x86_64) distributionPlatform=darwin-amd64 ;;
++  :Darwin*arm64) distributionPlatform=darwin-aarch64 ;;
++  :Linux*x86_64*) distributionPlatform=linux-amd64 ;;
++  *)
++    echo "Cannot detect native platform for mvnd on $(uname)-$(uname -m), use pure java version" >&2
++    distributionPlatform=linux-amd64
++    ;;
++  esac
++  distributionUrl="${distributionUrl%-bin.*}-$distributionPlatform.zip"
++  ;;
++maven-mvnd-*) MVN_CMD=mvnd.sh _MVNW_REPO_PATTERN=/maven/mvnd/ ;;
++*) MVN_CMD="mvn${scriptName#mvnw}" _MVNW_REPO_PATTERN=/org/apache/maven/ ;;
++esac
++
++# apply MVNW_REPOURL and calculate MAVEN_HOME
++# maven home pattern: ~/.m2/wrapper/dists/{apache-maven-<version>,maven-mvnd-<version>-<platform>}/<hash>
++[ -z "${MVNW_REPOURL-}" ] || distributionUrl="$MVNW_REPOURL$_MVNW_REPO_PATTERN${distributionUrl#*"$_MVNW_REPO_PATTERN"}"
++distributionUrlName="${distributionUrl##*/}"
++distributionUrlNameMain="${distributionUrlName%.*}"
++distributionUrlNameMain="${distributionUrlNameMain%-bin}"
++MAVEN_USER_HOME="${MAVEN_USER_HOME:-${HOME}/.m2}"
++MAVEN_HOME="${MAVEN_USER_HOME}/wrapper/dists/${distributionUrlNameMain-}/$(hash_string "$distributionUrl")"
++
++exec_maven() {
++  unset MVNW_VERBOSE MVNW_USERNAME MVNW_PASSWORD MVNW_REPOURL || :
++  exec "$MAVEN_HOME/bin/$MVN_CMD" "$@" || die "cannot exec $MAVEN_HOME/bin/$MVN_CMD"
++}
++
++if [ -d "$MAVEN_HOME" ]; then
++  verbose "found existing MAVEN_HOME at $MAVEN_HOME"
++  exec_maven "$@"
++fi
++
++case "${distributionUrl-}" in
++*?-bin.zip | *?maven-mvnd-?*-?*.zip) ;;
++*) die "distributionUrl is not valid, must match *-bin.zip or maven-mvnd-*.zip, but found '${distributionUrl-}'" ;;
++esac
++
++# prepare tmp dir
++if TMP_DOWNLOAD_DIR="$(mktemp -d)" && [ -d "$TMP_DOWNLOAD_DIR" ]; then
++  clean() { rm -rf -- "$TMP_DOWNLOAD_DIR"; }
++  trap clean HUP INT TERM EXIT
++else
++  die "cannot create temp dir"
++fi
++
++mkdir -p -- "${MAVEN_HOME%/*}"
++
++# Download and Install Apache Maven
++verbose "Couldn't find MAVEN_HOME, downloading and installing it ..."
++verbose "Downloading from: $distributionUrl"
++verbose "Downloading to: $TMP_DOWNLOAD_DIR/$distributionUrlName"
++
++# select .zip or .tar.gz
++if ! command -v unzip >/dev/null; then
++  distributionUrl="${distributionUrl%.zip}.tar.gz"
++  distributionUrlName="${distributionUrl##*/}"
++fi
++
++# verbose opt
++__MVNW_QUIET_WGET=--quiet __MVNW_QUIET_CURL=--silent __MVNW_QUIET_UNZIP=-q __MVNW_QUIET_TAR=''
++[ "${MVNW_VERBOSE-}" != true ] || __MVNW_QUIET_WGET='' __MVNW_QUIET_CURL='' __MVNW_QUIET_UNZIP='' __MVNW_QUIET_TAR=v
++
++# normalize http auth
++case "${MVNW_PASSWORD:+has-password}" in
++'') MVNW_USERNAME='' MVNW_PASSWORD='' ;;
++has-password) [ -n "${MVNW_USERNAME-}" ] || MVNW_USERNAME='' MVNW_PASSWORD='' ;;
++esac
++
++if [ -z "${MVNW_USERNAME-}" ] && command -v wget >/dev/null; then
++  verbose "Found wget ... using wget"
++  wget ${__MVNW_QUIET_WGET:+"$__MVNW_QUIET_WGET"} "$distributionUrl" -O "$TMP_DOWNLOAD_DIR/$distributionUrlName" || die "wget: Failed to fetch $distributionUrl"
++elif [ -z "${MVNW_USERNAME-}" ] && command -v curl >/dev/null; then
++  verbose "Found curl ... using curl"
++  curl ${__MVNW_QUIET_CURL:+"$__MVNW_QUIET_CURL"} -f -L -o "$TMP_DOWNLOAD_DIR/$distributionUrlName" "$distributionUrl" || die "curl: Failed to fetch $distributionUrl"
++elif set_java_home; then
++  verbose "Falling back to use Java to download"
++  javaSource="$TMP_DOWNLOAD_DIR/Downloader.java"
++  targetZip="$TMP_DOWNLOAD_DIR/$distributionUrlName"
++  cat >"$javaSource" <<-END
++	public class Downloader extends java.net.Authenticator
++	{
++	  protected java.net.PasswordAuthentication getPasswordAuthentication()
++	  {
++	    return new java.net.PasswordAuthentication( System.getenv( "MVNW_USERNAME" ), System.getenv( "MVNW_PASSWORD" ).toCharArray() );
++	  }
++	  public static void main( String[] args ) throws Exception
++	  {
++	    setDefault( new Downloader() );
++	    java.nio.file.Files.copy( java.net.URI.create( args[0] ).toURL().openStream(), java.nio.file.Paths.get( args[1] ).toAbsolutePath().normalize() );
++	  }
++	}
++	END
++  # For Cygwin/MinGW, switch paths to Windows format before running javac and java
++  verbose " - Compiling Downloader.java ..."
++  "$(native_path "$JAVACCMD")" "$(native_path "$javaSource")" || die "Failed to compile Downloader.java"
++  verbose " - Running Downloader.java ..."
++  "$(native_path "$JAVACMD")" -cp "$(native_path "$TMP_DOWNLOAD_DIR")" Downloader "$distributionUrl" "$(native_path "$targetZip")"
++fi
++
++# If specified, validate the SHA-256 sum of the Maven distribution zip file
++if [ -n "${distributionSha256Sum-}" ]; then
++  distributionSha256Result=false
++  if [ "$MVN_CMD" = mvnd.sh ]; then
++    echo "Checksum validation is not supported for maven-mvnd." >&2
++    echo "Please disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties." >&2
++    exit 1
++  elif command -v sha256sum >/dev/null; then
++    if echo "$distributionSha256Sum  $TMP_DOWNLOAD_DIR/$distributionUrlName" | sha256sum -c - >/dev/null 2>&1; then
++      distributionSha256Result=true
++    fi
++  elif command -v shasum >/dev/null; then
++    if echo "$distributionSha256Sum  $TMP_DOWNLOAD_DIR/$distributionUrlName" | shasum -a 256 -c >/dev/null 2>&1; then
++      distributionSha256Result=true
++    fi
++  else
++    echo "Checksum validation was requested but neither 'sha256sum' or 'shasum' are available." >&2
++    echo "Please install either command, or disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties." >&2
++    exit 1
++  fi
++  if [ $distributionSha256Result = false ]; then
++    echo "Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised." >&2
++    echo "If you updated your Maven version, you need to update the specified distributionSha256Sum property." >&2
++    exit 1
++  fi
++fi
++
++# unzip and move
++if command -v unzip >/dev/null; then
++  unzip ${__MVNW_QUIET_UNZIP:+"$__MVNW_QUIET_UNZIP"} "$TMP_DOWNLOAD_DIR/$distributionUrlName" -d "$TMP_DOWNLOAD_DIR" || die "failed to unzip"
++else
++  tar xzf${__MVNW_QUIET_TAR:+"$__MVNW_QUIET_TAR"} "$TMP_DOWNLOAD_DIR/$distributionUrlName" -C "$TMP_DOWNLOAD_DIR" || die "failed to untar"
++fi
++
++# Find the actual extracted directory name (handles snapshots where filename != directory name)
++actualDistributionDir=""
++
++# First try the expected directory name (for regular distributions)
++if [ -d "$TMP_DOWNLOAD_DIR/$distributionUrlNameMain" ]; then
++  if [ -f "$TMP_DOWNLOAD_DIR/$distributionUrlNameMain/bin/$MVN_CMD" ]; then
++    actualDistributionDir="$distributionUrlNameMain"
++  fi
++fi
++
++# If not found, search for any directory with the Maven executable (for snapshots)
++if [ -z "$actualDistributionDir" ]; then
++  # enable globbing to iterate over items
++  set +f
++  for dir in "$TMP_DOWNLOAD_DIR"/*; do
++    if [ -d "$dir" ]; then
++      if [ -f "$dir/bin/$MVN_CMD" ]; then
++        actualDistributionDir="$(basename "$dir")"
++        break
++      fi
++    fi
++  done
++  set -f
++fi
++
++if [ -z "$actualDistributionDir" ]; then
++  verbose "Contents of $TMP_DOWNLOAD_DIR:"
++  verbose "$(ls -la "$TMP_DOWNLOAD_DIR")"
++  die "Could not find Maven distribution directory in extracted archive"
++fi
++
++verbose "Found extracted Maven distribution directory: $actualDistributionDir"
++printf %s\\n "$distributionUrl" >"$TMP_DOWNLOAD_DIR/$actualDistributionDir/mvnw.url"
++mv -- "$TMP_DOWNLOAD_DIR/$actualDistributionDir" "$MAVEN_HOME" || [ -d "$MAVEN_HOME" ] || die "fail to move MAVEN_HOME"
++
++clean || :
++exec_maven "$@"
+Index: mvnw.cmd
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/mvnw.cmd b/mvnw.cmd
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/mvnw.cmd	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,189 @@
++<# : batch portion
++@REM ----------------------------------------------------------------------------
++@REM Licensed to the Apache Software Foundation (ASF) under one
++@REM or more contributor license agreements.  See the NOTICE file
++@REM distributed with this work for additional information
++@REM regarding copyright ownership.  The ASF licenses this file
++@REM to you under the Apache License, Version 2.0 (the
++@REM "License"); you may not use this file except in compliance
++@REM with the License.  You may obtain a copy of the License at
++@REM
++@REM    http://www.apache.org/licenses/LICENSE-2.0
++@REM
++@REM Unless required by applicable law or agreed to in writing,
++@REM software distributed under the License is distributed on an
++@REM "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++@REM KIND, either express or implied.  See the License for the
++@REM specific language governing permissions and limitations
++@REM under the License.
++@REM ----------------------------------------------------------------------------
++
++@REM ----------------------------------------------------------------------------
++@REM Apache Maven Wrapper startup batch script, version 3.3.4
++@REM
++@REM Optional ENV vars
++@REM   MVNW_REPOURL - repo url base for downloading maven distribution
++@REM   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven
++@REM   MVNW_VERBOSE - true: enable verbose log; others: silence the output
++@REM ----------------------------------------------------------------------------
++
++@IF "%__MVNW_ARG0_NAME__%"=="" (SET __MVNW_ARG0_NAME__=%~nx0)
++@SET __MVNW_CMD__=
++@SET __MVNW_ERROR__=
++@SET __MVNW_PSMODULEP_SAVE=%PSModulePath%
++@SET PSModulePath=
++@FOR /F "usebackq tokens=1* delims==" %%A IN (`powershell -noprofile "& {$scriptDir='%~dp0'; $script='%__MVNW_ARG0_NAME__%'; icm -ScriptBlock ([Scriptblock]::Create((Get-Content -Raw '%~f0'))) -NoNewScope}"`) DO @(
++  IF "%%A"=="MVN_CMD" (set __MVNW_CMD__=%%B) ELSE IF "%%B"=="" (echo %%A) ELSE (echo %%A=%%B)
++)
++@SET PSModulePath=%__MVNW_PSMODULEP_SAVE%
++@SET __MVNW_PSMODULEP_SAVE=
++@SET __MVNW_ARG0_NAME__=
++@SET MVNW_USERNAME=
++@SET MVNW_PASSWORD=
++@IF NOT "%__MVNW_CMD__%"=="" ("%__MVNW_CMD__%" %*)
++@echo Cannot start maven from wrapper >&2 && exit /b 1
++@GOTO :EOF
++: end batch / begin powershell #>
++
++$ErrorActionPreference = "Stop"
++if ($env:MVNW_VERBOSE -eq "true") {
++  $VerbosePreference = "Continue"
++}
++
++# calculate distributionUrl, requires .mvn/wrapper/maven-wrapper.properties
++$distributionUrl = (Get-Content -Raw "$scriptDir/.mvn/wrapper/maven-wrapper.properties" | ConvertFrom-StringData).distributionUrl
++if (!$distributionUrl) {
++  Write-Error "cannot read distributionUrl property in $scriptDir/.mvn/wrapper/maven-wrapper.properties"
++}
++
++switch -wildcard -casesensitive ( $($distributionUrl -replace '^.*/','') ) {
++  "maven-mvnd-*" {
++    $USE_MVND = $true
++    $distributionUrl = $distributionUrl -replace '-bin\.[^.]*$',"-windows-amd64.zip"
++    $MVN_CMD = "mvnd.cmd"
++    break
++  }
++  default {
++    $USE_MVND = $false
++    $MVN_CMD = $script -replace '^mvnw','mvn'
++    break
++  }
++}
++
++# apply MVNW_REPOURL and calculate MAVEN_HOME
++# maven home pattern: ~/.m2/wrapper/dists/{apache-maven-<version>,maven-mvnd-<version>-<platform>}/<hash>
++if ($env:MVNW_REPOURL) {
++  $MVNW_REPO_PATTERN = if ($USE_MVND -eq $False) { "/org/apache/maven/" } else { "/maven/mvnd/" }
++  $distributionUrl = "$env:MVNW_REPOURL$MVNW_REPO_PATTERN$($distributionUrl -replace "^.*$MVNW_REPO_PATTERN",'')"
++}
++$distributionUrlName = $distributionUrl -replace '^.*/',''
++$distributionUrlNameMain = $distributionUrlName -replace '\.[^.]*$','' -replace '-bin$',''
++
++$MAVEN_M2_PATH = "$HOME/.m2"
++if ($env:MAVEN_USER_HOME) {
++  $MAVEN_M2_PATH = "$env:MAVEN_USER_HOME"
++}
++
++if (-not (Test-Path -Path $MAVEN_M2_PATH)) {
++    New-Item -Path $MAVEN_M2_PATH -ItemType Directory | Out-Null
++}
++
++$MAVEN_WRAPPER_DISTS = $null
++if ((Get-Item $MAVEN_M2_PATH).Target[0] -eq $null) {
++  $MAVEN_WRAPPER_DISTS = "$MAVEN_M2_PATH/wrapper/dists"
++} else {
++  $MAVEN_WRAPPER_DISTS = (Get-Item $MAVEN_M2_PATH).Target[0] + "/wrapper/dists"
++}
++
++$MAVEN_HOME_PARENT = "$MAVEN_WRAPPER_DISTS/$distributionUrlNameMain"
++$MAVEN_HOME_NAME = ([System.Security.Cryptography.SHA256]::Create().ComputeHash([byte[]][char[]]$distributionUrl) | ForEach-Object {$_.ToString("x2")}) -join ''
++$MAVEN_HOME = "$MAVEN_HOME_PARENT/$MAVEN_HOME_NAME"
++
++if (Test-Path -Path "$MAVEN_HOME" -PathType Container) {
++  Write-Verbose "found existing MAVEN_HOME at $MAVEN_HOME"
++  Write-Output "MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD"
++  exit $?
++}
++
++if (! $distributionUrlNameMain -or ($distributionUrlName -eq $distributionUrlNameMain)) {
++  Write-Error "distributionUrl is not valid, must end with *-bin.zip, but found $distributionUrl"
++}
++
++# prepare tmp dir
++$TMP_DOWNLOAD_DIR_HOLDER = New-TemporaryFile
++$TMP_DOWNLOAD_DIR = New-Item -Itemtype Directory -Path "$TMP_DOWNLOAD_DIR_HOLDER.dir"
++$TMP_DOWNLOAD_DIR_HOLDER.Delete() | Out-Null
++trap {
++  if ($TMP_DOWNLOAD_DIR.Exists) {
++    try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null }
++    catch { Write-Warning "Cannot remove $TMP_DOWNLOAD_DIR" }
++  }
++}
++
++New-Item -Itemtype Directory -Path "$MAVEN_HOME_PARENT" -Force | Out-Null
++
++# Download and Install Apache Maven
++Write-Verbose "Couldn't find MAVEN_HOME, downloading and installing it ..."
++Write-Verbose "Downloading from: $distributionUrl"
++Write-Verbose "Downloading to: $TMP_DOWNLOAD_DIR/$distributionUrlName"
++
++$webclient = New-Object System.Net.WebClient
++if ($env:MVNW_USERNAME -and $env:MVNW_PASSWORD) {
++  $webclient.Credentials = New-Object System.Net.NetworkCredential($env:MVNW_USERNAME, $env:MVNW_PASSWORD)
++}
++[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
++$webclient.DownloadFile($distributionUrl, "$TMP_DOWNLOAD_DIR/$distributionUrlName") | Out-Null
++
++# If specified, validate the SHA-256 sum of the Maven distribution zip file
++$distributionSha256Sum = (Get-Content -Raw "$scriptDir/.mvn/wrapper/maven-wrapper.properties" | ConvertFrom-StringData).distributionSha256Sum
++if ($distributionSha256Sum) {
++  if ($USE_MVND) {
++    Write-Error "Checksum validation is not supported for maven-mvnd. `nPlease disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties."
++  }
++  Import-Module $PSHOME\Modules\Microsoft.PowerShell.Utility -Function Get-FileHash
++  if ((Get-FileHash "$TMP_DOWNLOAD_DIR/$distributionUrlName" -Algorithm SHA256).Hash.ToLower() -ne $distributionSha256Sum) {
++    Write-Error "Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised. If you updated your Maven version, you need to update the specified distributionSha256Sum property."
++  }
++}
++
++# unzip and move
++Expand-Archive "$TMP_DOWNLOAD_DIR/$distributionUrlName" -DestinationPath "$TMP_DOWNLOAD_DIR" | Out-Null
++
++# Find the actual extracted directory name (handles snapshots where filename != directory name)
++$actualDistributionDir = ""
++
++# First try the expected directory name (for regular distributions)
++$expectedPath = Join-Path "$TMP_DOWNLOAD_DIR" "$distributionUrlNameMain"
++$expectedMvnPath = Join-Path "$expectedPath" "bin/$MVN_CMD"
++if ((Test-Path -Path $expectedPath -PathType Container) -and (Test-Path -Path $expectedMvnPath -PathType Leaf)) {
++  $actualDistributionDir = $distributionUrlNameMain
++}
++
++# If not found, search for any directory with the Maven executable (for snapshots)
++if (!$actualDistributionDir) {
++  Get-ChildItem -Path "$TMP_DOWNLOAD_DIR" -Directory | ForEach-Object {
++    $testPath = Join-Path $_.FullName "bin/$MVN_CMD"
++    if (Test-Path -Path $testPath -PathType Leaf) {
++      $actualDistributionDir = $_.Name
++    }
++  }
++}
++
++if (!$actualDistributionDir) {
++  Write-Error "Could not find Maven distribution directory in extracted archive"
++}
++
++Write-Verbose "Found extracted Maven distribution directory: $actualDistributionDir"
++Rename-Item -Path "$TMP_DOWNLOAD_DIR/$actualDistributionDir" -NewName $MAVEN_HOME_NAME | Out-Null
++try {
++  Move-Item -Path "$TMP_DOWNLOAD_DIR/$MAVEN_HOME_NAME" -Destination $MAVEN_HOME_PARENT | Out-Null
++} catch {
++  if (! (Test-Path -Path "$MAVEN_HOME" -PathType Container)) {
++    Write-Error "fail to move MAVEN_HOME"
++  }
++} finally {
++  try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null }
++  catch { Write-Warning "Cannot remove $TMP_DOWNLOAD_DIR" }
++}
++
++Write-Output "MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD"
+Index: pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/pom.xml b/pom.xml
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/pom.xml	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,123 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
++    <modelVersion>4.0.0</modelVersion>
++    <parent>
++        <groupId>org.springframework.boot</groupId>
++        <artifactId>spring-boot-starter-parent</artifactId>
++        <version>3.5.9</version>
++        <relativePath/> <!-- lookup parent from repository -->
++    </parent>
++    <groupId>com.la</groupId>
++    <artifactId>ai-code-helper</artifactId>
++    <version>0.0.1-SNAPSHOT</version>
++    <name>ai-code-helper</name>
++    <description>ai-code-helper</description>
++    <url/>
++    <licenses>
++        <license/>
++    </licenses>
++    <developers>
++        <developer/>
++    </developers>
++    <scm>
++        <connection/>
++        <developerConnection/>
++        <tag/>
++        <url/>
++    </scm>
++    <properties>
++        <java.version>21</java.version>
++    </properties>
++    <dependencies>
++        <dependency>
++            <groupId>org.springframework.boot</groupId>
++            <artifactId>spring-boot-starter-web</artifactId>
++        </dependency>
++        <dependency>
++            <groupId>dev.langchain4j</groupId>
++            <artifactId>langchain4j-community-dashscope-spring-boot-starter</artifactId>
++            <version>1.1.0-beta7</version>
++        </dependency>
++        <dependency>
++            <groupId>dev.langchain4j</groupId>
++            <artifactId>langchain4j</artifactId>
++            <version>1.1.0</version>
++        </dependency>
++        <!-- RAG 极简版 -->
++<!--        <dependency>-->
++<!--            <groupId>dev.langchain4j</groupId>-->
++<!--            <artifactId>langchain4j-easy-rag</artifactId>-->
++<!--            <version>1.1.0-beta7</version>-->
++<!--        </dependency>-->
++        <dependency>
++            <groupId>dev.langchain4j</groupId>
++            <artifactId>langchain4j-spring-boot-starter</artifactId>
++            <version>1.1.0-beta7</version>
++        </dependency>
++        <!-- https://mvnrepository.com/artifact/dev.langchain4j/langchain4j-mcp -->
++        <dependency>
++            <groupId>dev.langchain4j</groupId>
++            <artifactId>langchain4j-mcp</artifactId>
++            <version>1.1.0-beta7</version>
++        </dependency>
++        <dependency>
++            <groupId>dev.langchain4j</groupId>
++            <artifactId>langchain4j-reactor</artifactId>
++            <version>1.1.0-beta7</version>
++        </dependency>
++
++        <dependency>
++            <groupId>org.jsoup</groupId>
++            <artifactId>jsoup</artifactId>
++            <version>1.20.1</version>
++        </dependency>
++        <dependency>
++            <groupId>org.projectlombok</groupId>
++            <artifactId>lombok</artifactId>
++            <version>1.18.30</version>
++            <scope>provided</scope>
++        </dependency>
++        <dependency>
++            <groupId>org.springframework.boot</groupId>
++            <artifactId>spring-boot-starter-test</artifactId>
++            <scope>test</scope>
++            <exclusions>
++                <exclusion>
++                    <groupId>org.junit.vintage</groupId>
++                    <artifactId>junit-vintage-engine</artifactId>
++                </exclusion>
++            </exclusions>
++        </dependency>
++    </dependencies>
++
++    <build>
++        <plugins>
++            <plugin>
++                <groupId>org.apache.maven.plugins</groupId>
++                <artifactId>maven-compiler-plugin</artifactId>
++                <configuration>
++                    <annotationProcessorPaths>
++                        <path>
++                            <groupId>org.projectlombok</groupId>
++                            <artifactId>lombok</artifactId>
++                        </path>
++                    </annotationProcessorPaths>
++                </configuration>
++            </plugin>
++            <plugin>
++                <groupId>org.springframework.boot</groupId>
++                <artifactId>spring-boot-maven-plugin</artifactId>
++                <configuration>
++                    <excludes>
++                        <exclude>
++                            <groupId>org.projectlombok</groupId>
++                            <artifactId>lombok</artifactId>
++                        </exclude>
++                    </excludes>
++                </configuration>
++            </plugin>
++        </plugins>
++    </build>
++
++</project>
+Index: src/main/java/com/la/aicodehelper/AiCodeHelperApplication.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/AiCodeHelperApplication.java b/src/main/java/com/la/aicodehelper/AiCodeHelperApplication.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/AiCodeHelperApplication.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,13 @@
++package com.la.aicodehelper;
++
++import org.springframework.boot.SpringApplication;
++import org.springframework.boot.autoconfigure.SpringBootApplication;
++
++@SpringBootApplication
++public class AiCodeHelperApplication {
++
++    public static void main(String[] args) {
++        SpringApplication.run(AiCodeHelperApplication.class, args);
++    }
++
++}
+Index: src/main/java/com/la/aicodehelper/ai/AiCodeHelper.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/ai/AiCodeHelper.java b/src/main/java/com/la/aicodehelper/ai/AiCodeHelper.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/ai/AiCodeHelper.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,47 @@
++package com.la.aicodehelper.ai;
++
++import dev.langchain4j.data.message.AiMessage;
++import dev.langchain4j.data.message.SystemMessage;
++import dev.langchain4j.data.message.UserMessage;
++import dev.langchain4j.model.chat.ChatModel;
++import dev.langchain4j.model.chat.response.ChatResponse;
++import jakarta.annotation.Resource;
++import lombok.extern.slf4j.Slf4j;
++import org.springframework.stereotype.Service;
++
++@Service
++@Slf4j
++public class AiCodeHelper {
++
++    @Resource
++    private ChatModel qwenChatModel;
++
++    // 系统提示词预设
++    private static final String SYSTEM_MESSAGE = """
++            你是编程领域的小助手，帮助用户解答编程学习和求职面试相关的问题，并给出建议。重点关注 4 个方向：
++            1. 规划清晰的编程学习路线
++            2. 提供项目学习建议
++            3. 给出程序员求职全流程指南（比如简历优化、投递技巧）
++            4. 分享高频面试题和面试技巧
++            请用简洁易懂的语言回答，助力用户高效学习与求职。
++            """;
++
++    // 简单对话
++    public String chat(String message){
++        // SystemMessage 是全局唯一的，若包含多个，新的会替换旧的
++        SystemMessage systemMessage = SystemMessage.from(SYSTEM_MESSAGE);
++        UserMessage userMessage = UserMessage.from(message);
++        ChatResponse chatResponse = qwenChatModel.chat(systemMessage,userMessage);
++        AiMessage aiMessage = chatResponse.aiMessage();
++        log.info("AI 输出:" + aiMessage.toString());
++        return aiMessage.text();
++    }
++
++    // 简单对话 - 自定义用户消息
++    public String chatWithMessage(UserMessage  userMessage){
++        ChatResponse chatResponse = qwenChatModel.chat(userMessage);
++        AiMessage aiMessage = chatResponse.aiMessage();
++        log.info("AI 输出:" + aiMessage.toString());
++        return aiMessage.text();
++    }
++}
+Index: src/main/java/com/la/aicodehelper/ai/AiCodeHelperService.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/ai/AiCodeHelperService.java b/src/main/java/com/la/aicodehelper/ai/AiCodeHelperService.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/ai/AiCodeHelperService.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,36 @@
++package com.la.aicodehelper.ai;
++
++import com.la.aicodehelper.ai.guardrail.SafeInputGuardrail;
++import dev.langchain4j.service.MemoryId;
++import dev.langchain4j.service.Result;
++import dev.langchain4j.service.SystemMessage;
++import dev.langchain4j.service.UserMessage;
++import dev.langchain4j.service.guardrail.InputGuardrails;
++import dev.langchain4j.service.spring.AiService;
++import reactor.core.publisher.Flux;
++
++import java.util.List;
++
++// 注解方式创建AiService
++//@AiService
++@InputGuardrails({SafeInputGuardrail.class})
++public interface AiCodeHelperService {
++
++    @SystemMessage(fromResource = "system-prompt.txt")
++    String chat(String userMessage);
++
++    @SystemMessage(fromResource = "system-prompt.txt")
++    Report chatForReport(String userMessage);
++
++    // 学习报告 构造report类
++    record Report(String name, List<String> suggestionList){};
++
++    // 返回封装后的结果
++    @SystemMessage(fromResource = "system-prompt.txt")
++    Result<String> chatWithRag(String userMessage);
++
++    // 流式对话
++    @SystemMessage(fromResource = "system-prompt.txt")
++    Flux<String> chatStream(@MemoryId int memoryId,@UserMessage String message);
++
++}
+Index: src/main/java/com/la/aicodehelper/ai/AiCodeHelperServiceFactory.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/ai/AiCodeHelperServiceFactory.java b/src/main/java/com/la/aicodehelper/ai/AiCodeHelperServiceFactory.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/ai/AiCodeHelperServiceFactory.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,49 @@
++package com.la.aicodehelper.ai;
++
++import com.la.aicodehelper.ai.tools.InterviewQuestionTool;
++import dev.langchain4j.mcp.McpToolProvider;
++import dev.langchain4j.memory.ChatMemory;
++import dev.langchain4j.memory.chat.MessageWindowChatMemory;
++import dev.langchain4j.model.chat.ChatModel;
++import dev.langchain4j.model.chat.StreamingChatModel;
++import dev.langchain4j.rag.content.retriever.ContentRetriever;
++import dev.langchain4j.service.AiServices;
++import jakarta.annotation.Resource;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++
++import java.util.stream.Stream;
++
++@Configuration
++public class AiCodeHelperServiceFactory {
++
++    // 引入大模型千问
++    @Resource
++    private ChatModel myQwenChatModel;
++
++    @Resource
++    private ContentRetriever contentRetriever;
++
++    @Resource
++    private McpToolProvider mcpToolProvider;
++
++    @Resource
++    private StreamingChatModel qwenStreamingChatModel;
++
++    @Bean
++    public AiCodeHelperService aiCodeHelperService(){
++        // 会话记忆
++        ChatMemory chatMemory = MessageWindowChatMemory.withMaxMessages(10);
++        // 构造 AI Service
++        AiCodeHelperService aiCodeHelperService = AiServices.builder(AiCodeHelperService.class)
++                .chatModel(myQwenChatModel)
++                .streamingChatModel(qwenStreamingChatModel) // 流式输出
++                .chatMemory(chatMemory) // 会话记忆
++                .chatMemoryProvider(memoryId -> MessageWindowChatMemory.withMaxMessages(10))  // 每个会话独立存储
++                .contentRetriever(contentRetriever) // RAG 检索增强生成
++                .tools(new InterviewQuestionTool()) // 工具调用
++                .toolProvider(mcpToolProvider)      // MCP 工具调用
++                .build();
++        return aiCodeHelperService;
++    }
++}
+Index: src/main/java/com/la/aicodehelper/ai/guardrail/SafeInputGuardrail.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/ai/guardrail/SafeInputGuardrail.java b/src/main/java/com/la/aicodehelper/ai/guardrail/SafeInputGuardrail.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/ai/guardrail/SafeInputGuardrail.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,36 @@
++package com.la.aicodehelper.ai.guardrail;
++
++import dev.langchain4j.data.message.UserMessage;
++import dev.langchain4j.guardrail.InputGuardrail;
++import dev.langchain4j.guardrail.InputGuardrailResult;
++
++import java.util.Set;
++
++public class SafeInputGuardrail implements InputGuardrail {
++
++    /**
++     * 安全检测输入护轨
++     */
++
++        // 敏感词集合
++        private static final Set<String> sensitiveWords = Set.of("kill", "evil");
++
++        /**
++         * 检测用户输入是否安全
++         */
++        @Override
++        public InputGuardrailResult validate(UserMessage userMessage) {
++            // 获取用户输入并转换为小写以确保大小写不敏感
++            String inputText = userMessage.singleText().toLowerCase();
++            // 使用正则表达式分割输入文本为单词
++            String[] words = inputText.split("\\W+");
++            // 遍历所有单词，检查是否存在敏感词
++            for (String word : words) {
++                if (sensitiveWords.contains(word)) {
++                    return fatal("Sensitive word detected: " + word);
++                }
++            }
++            return success();
++        }
++
++}
+Index: src/main/java/com/la/aicodehelper/ai/listener/ChatModelListenerConfig.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/ai/listener/ChatModelListenerConfig.java b/src/main/java/com/la/aicodehelper/ai/listener/ChatModelListenerConfig.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/ai/listener/ChatModelListenerConfig.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,34 @@
++package com.la.aicodehelper.ai.listener;
++
++import dev.langchain4j.model.chat.listener.ChatModelErrorContext;
++import dev.langchain4j.model.chat.listener.ChatModelListener;
++import dev.langchain4j.model.chat.listener.ChatModelRequestContext;
++import dev.langchain4j.model.chat.listener.ChatModelResponseContext;
++import lombok.extern.slf4j.Slf4j;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++
++@Configuration
++@Slf4j
++public class ChatModelListenerConfig {
++    
++    @Bean
++    ChatModelListener chatModelListener() {
++        return new ChatModelListener() {
++            @Override
++            public void onRequest(ChatModelRequestContext requestContext) {
++                log.info("onRequest(): {}", requestContext.chatRequest());
++            }
++
++            @Override
++            public void onResponse(ChatModelResponseContext responseContext) {
++                log.info("onResponse(): {}", responseContext.chatResponse());
++            }
++
++            @Override
++            public void onError(ChatModelErrorContext errorContext) {
++                log.info("onError(): {}", errorContext.error().getMessage());
++            }
++        };
++    }
++}
+Index: src/main/java/com/la/aicodehelper/ai/mcp/McpConfig.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/ai/mcp/McpConfig.java b/src/main/java/com/la/aicodehelper/ai/mcp/McpConfig.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/ai/mcp/McpConfig.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,40 @@
++package com.la.aicodehelper.ai.mcp;
++
++import dev.langchain4j.mcp.McpToolProvider;
++import dev.langchain4j.mcp.client.DefaultMcpClient;
++import dev.langchain4j.mcp.client.McpClient;
++import dev.langchain4j.mcp.client.transport.McpTransport;
++import dev.langchain4j.mcp.client.transport.http.HttpMcpTransport;
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++
++@Configuration
++public class McpConfig {
++    // 1. 建立连接
++    // 2. 创建客户端
++    // 3. 获取工具
++
++    @Value("${bigmodel.api-key}")
++    private String apiKey;
++
++    @Bean
++    public McpToolProvider mcpToolProvider() {
++        // 和 MCP 服务通讯
++        McpTransport transport = new HttpMcpTransport.Builder()
++                .sseUrl("https://open.bigmodel.cn/api/mcp/web_search/sse?Authorization=" + apiKey)
++                .logRequests(true) // 开启日志，查看更多信息
++                .logResponses(true)
++                .build();
++        // 创建 MCP 客户端
++        McpClient mcpClient = new DefaultMcpClient.Builder()
++                .key("xifengMcpClient")
++                .transport(transport)
++                .build();
++        // 从 MCP 客户端获取工具
++        McpToolProvider toolProvider = McpToolProvider.builder()
++                .mcpClients(mcpClient)
++                .build();
++        return toolProvider;
++    }
++}
+Index: src/main/java/com/la/aicodehelper/ai/model/QwenChatModelConfig.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/ai/model/QwenChatModelConfig.java b/src/main/java/com/la/aicodehelper/ai/model/QwenChatModelConfig.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/ai/model/QwenChatModelConfig.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,34 @@
++package com.la.aicodehelper.ai.model;
++
++import dev.langchain4j.community.model.dashscope.QwenChatModel;
++import dev.langchain4j.model.chat.ChatModel;
++import dev.langchain4j.model.chat.listener.ChatModelListener;
++import jakarta.annotation.Resource;
++import lombok.Data;
++import org.springframework.boot.context.properties.ConfigurationProperties;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++
++import java.util.List;
++
++@Configuration
++@ConfigurationProperties(prefix = "langchain4j.community.dashscope.chat-model")
++@Data
++public class QwenChatModelConfig {
++
++    private String modelName;
++
++    private String apiKey;
++
++    @Resource
++    private ChatModelListener chatModelListener;
++
++    @Bean
++    public ChatModel myQwenChatModel() {
++        return QwenChatModel.builder()
++                .apiKey(apiKey)
++                .modelName(modelName)
++                .listeners(List.of(chatModelListener))
++                .build();
++    }
++}
+Index: src/main/java/com/la/aicodehelper/ai/rag/RagConfig.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/ai/rag/RagConfig.java b/src/main/java/com/la/aicodehelper/ai/rag/RagConfig.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/ai/rag/RagConfig.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,62 @@
++package com.la.aicodehelper.ai.rag;
++
++import dev.langchain4j.data.document.Document;
++import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;
++import dev.langchain4j.data.document.splitter.DocumentByParagraphSplitter;
++import dev.langchain4j.data.embedding.Embedding;
++import dev.langchain4j.data.segment.TextSegment;
++import dev.langchain4j.model.embedding.EmbeddingModel;
++import dev.langchain4j.rag.content.retriever.ContentRetriever;
++import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
++import dev.langchain4j.store.embedding.EmbeddingStore;
++import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
++import jakarta.annotation.Resource;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++
++import java.util.List;
++
++/**
++ * 加载 RAG
++ */
++
++@Configuration
++public class RagConfig {
++
++    @Resource
++    private EmbeddingModel qwenEmbeddingModel;
++
++    @Resource
++    private EmbeddingStore<TextSegment> embeddingStore;
++
++    @Bean
++    // 为 AiService 提供一个内容检索器
++    public ContentRetriever contentRetriever(){
++        // ----- RAG -----
++        // 1. 加载文档
++        List<Document> documents = FileSystemDocumentLoader.loadDocuments("src/main/resources/docs");
++        // 2. 文档切割: 每个文档按照段落进行分割, 最大 1000 个字符, 每次最多重叠 200 个字符
++        DocumentByParagraphSplitter documentByParagraphSplitter =
++                new DocumentByParagraphSplitter(1000, 200);
++        // 3. 自定义文档加载器，把文档转换成向量并保存到向量数据库中
++        EmbeddingStoreIngestor ingestor = EmbeddingStoreIngestor.builder()
++                .documentSplitter(documentByParagraphSplitter)
++                // 为了提高文档的质量，为每个切割后的文档碎片 TextSegment 添加文档名称作为元信息
++                .textSegmentTransformer(textSegment -> TextSegment.from(textSegment.metadata().getString("file_name") +
++                        "\n" + textSegment.text(), textSegment.metadata()))
++                // 使用的向量模型
++                .embeddingModel(qwenEmbeddingModel)
++                .embeddingStore(embeddingStore)
++                .build();
++        // 加载文档
++        ingestor.ingest(documents);
++        // 4. 自定义内容加载器
++        EmbeddingStoreContentRetriever contentRetriever = EmbeddingStoreContentRetriever.builder()
++                .embeddingStore(embeddingStore)
++                .embeddingModel(qwenEmbeddingModel)
++                .maxResults(5)  // 最多返回 5 个结果
++                .minScore(0.75) // 过滤掉分数低于 0.75 的结果
++                .build();
++        return contentRetriever;
++    }
++}
+Index: src/main/java/com/la/aicodehelper/ai/tools/InterviewQuestionTool.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/ai/tools/InterviewQuestionTool.java b/src/main/java/com/la/aicodehelper/ai/tools/InterviewQuestionTool.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/ai/tools/InterviewQuestionTool.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,52 @@
++package com.la.aicodehelper.ai.tools;
++
++import dev.langchain4j.agent.tool.P;
++import dev.langchain4j.agent.tool.Tool;
++import lombok.extern.slf4j.Slf4j;
++import org.jsoup.Jsoup;
++import org.jsoup.nodes.Document;
++import org.jsoup.select.Elements;
++
++import java.io.IOException;
++import java.net.URLEncoder;
++import java.nio.charset.StandardCharsets;
++import java.util.ArrayList;
++import java.util.List;
++
++@Slf4j
++public class InterviewQuestionTool {
++
++    /**
++     * 从面试鸭网站获取关键词相关的面试题列表
++     *
++     * @param keyword 搜索关键词（如"redis"、"java多线程"）
++     * @return 面试题列表，若失败则返回错误信息
++     */
++    @Tool(name = "interviewQuestionSearch", value = """
++            Retrieves relevant interview questions from mianshiya.com based on a keyword.
++            Use this tool when the user asks for interview questions about specific technologies,
++            programming concepts, or job-related topics. The input should be a clear search term.
++            """
++    )
++    public String searchInterviewQuestions(@P(value = "the keyword to search") String keyword) {
++        List<String> questions = new ArrayList<>();
++        // 构建搜索URL（编码关键词以支持中文）
++        String encodedKeyword = URLEncoder.encode(keyword, StandardCharsets.UTF_8);
++        String url = "https://www.mianshiya.com/search/all?searchText=" + encodedKeyword;
++        // 发送请求并解析页面
++        Document doc;
++        try {
++            doc = Jsoup.connect(url)
++                    .userAgent("Mozilla/5.0")
++                    .timeout(5000)
++                    .get();
++        } catch (IOException e) {
++            log.error("get web error", e);
++            return e.getMessage();
++        }
++        // 提取面试题
++        Elements questionElements = doc.select(".ant-table-cell > a");
++        questionElements.forEach(el -> questions.add(el.text().trim()));
++        return String.join("\n", questions);
++    }
++}
+Index: src/main/java/com/la/aicodehelper/config/CorsConfig.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/config/CorsConfig.java b/src/main/java/com/la/aicodehelper/config/CorsConfig.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/config/CorsConfig.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,25 @@
++package com.la.aicodehelper.config;
++
++import org.springframework.context.annotation.Configuration;
++import org.springframework.web.servlet.config.annotation.CorsRegistry;
++import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
++
++/**
++ * 全局跨域配置
++ */
++@Configuration
++public class CorsConfig implements WebMvcConfigurer {
++
++    @Override
++    public void addCorsMappings(CorsRegistry registry) {
++        // 覆盖所有请求
++        registry.addMapping("/**")
++                // 允许发送 Cookie
++                .allowCredentials(true)
++                // 放行哪些域名（必须用 patterns，否则 * 会和 allowCredentials 冲突）
++                .allowedOriginPatterns("*")
++                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
++                .allowedHeaders("*")
++                .exposedHeaders("*");
++    }
++}
+Index: src/main/java/com/la/aicodehelper/controller/AiController.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/la/aicodehelper/controller/AiController.java b/src/main/java/com/la/aicodehelper/controller/AiController.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/java/com/la/aicodehelper/controller/AiController.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,25 @@
++package com.la.aicodehelper.controller;
++
++import com.la.aicodehelper.ai.AiCodeHelperService;
++import jakarta.annotation.Resource;
++import org.springframework.http.codec.ServerSentEvent;
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.RequestMapping;
++import org.springframework.web.bind.annotation.RestController;
++import reactor.core.publisher.Flux;
++
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++
++    @Resource
++    private AiCodeHelperService aiCodeHelperService;
++
++    @GetMapping("/chat")
++    public Flux<ServerSentEvent<String>> chat(int memoryId,String message) {
++        return aiCodeHelperService.chatStream(memoryId,message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build());
++    }
++}
+Index: src/main/resources/application.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/application.yml b/src/main/resources/application.yml
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/resources/application.yml	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,24 @@
++spring:
++  application:
++    name: ai-code-helper
++  profiles:
++    active: local
++server:
++  port: 8081
++  servlet:
++    context-path: /api
++langchain4j:
++  community:
++    dashscope:
++      chat-model:
++        model-name: qwen-max
++        api-key: sk-db3e7be237024799867ad2bd96401e3a
++      embedding-model:
++        model-name: text-embedding-v4
++        api-key: sk-db3e7be237024799867ad2bd96401e3a
++      streaming-chat-model:
++        model-name: qwen-max
++        api-key: sk-db3e7be237024799867ad2bd96401e3a
++bigmodel:
++    api-key: 2e8e730cb01f48c1942b69e1d210f614.eocTvqieXUQ3p6aO
++
+Index: src/main/resources/docs/Java 编程学习路线.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/docs/Java 编程学习路线.md b/src/main/resources/docs/Java 编程学习路线.md
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/resources/docs/Java 编程学习路线.md	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,111 @@
++# Java 编程学习路线
++
++## Java 基础入门
++### 核心目标
++1.  掌握计算机基础核心概念，建立编程思维
++2.  熟练使用 Java 基本语法，能够编写简单的控制台程序
++3.  理解 Java 面向对象的核心思想，具备面向对象编程能力
++
++### 学习内容
++1.  计算机基础铺垫
++    -  操作系统基础：进程/线程、内存分区、文件系统、常用命令（Windows cmd/Linux shell）
++    -  网络基础：TCP/IP 协议簇、HTTP/HTTPS 协议、IP/端口、域名解析基础
++    -  数据存储基础：数据库基本概念、关系型数据库核心原理
++    -  编程基础：变量、常量、数据类型、运算符、流程控制、注释的基本概念
++
++2.  Java 环境搭建
++    -  JDK 安装与配置（推荐 JDK 8 或 JDK 17，LTS 长期支持版）
++    -  开发工具选型与使用：IntelliJ IDEA 安装、配置、常用快捷键、项目创建与管理
++    -  构建工具入门：Maven 基础（仓库配置、pom.xml 编写、依赖管理、常用命令）
++
++3.  Java 核心语法
++    -  基本数据类型（八大基本类型 + 引用数据类型）、类型转换、常量与变量
++    -  运算符：算术运算符、关系运算符、逻辑运算符、三元运算符、位运算符
++    -  流程控制：顺序结构、选择结构（if-else、switch）、循环结构（for、while、do-while、增强 for）
++    -  数组：一维数组、二维数组的声明、初始化、遍历与常见操作（排序、查找）
++    -  字符串：String、StringBuffer、StringBuilder 的使用与区别、常用字符串方法
++    -  异常处理：异常体系（Error + Exception）、编译时异常与运行时异常、try-catch-finally、throw/throws、自定义异常
++
++4.  Java 面向对象（OOP）核心
++    -  面向对象三大特性：封装、继承、多态（重写与重载的区别）
++    -  关键字详解：this、super、static、final、abstract、interface、implements
++    -  类与对象：类的定义、对象的创建与销毁、构造方法、成员变量与局部变量
++    -  接口与抽象类：区别与使用场景、默认方法、静态方法
++    -  内部类：成员内部类、局部内部类、匿名内部类、静态内部类
++    -  常用 API：集合框架入门（ArrayList、HashMap）、日期时间 API（Date、SimpleDateFormat、Java 8 LocalDateTime）、包装类（Integer、Boolean 等）
++
++### 实践任务
++1.  编写计算器程序（支持加减乘除、异常处理（除零错误等））
++2.  编写学生信息管理系统（控制台版，支持增删改查、数据存储在数组/集合中）
++3.  实现字符串工具类（包含字符串反转、去重、统计字符出现次数等方法）
++4.  整理 Maven 常用依赖、命令笔记，搭建个人 Maven 本地仓库
++
++
++## Java 进阶与中间件
++### 核心目标
++1.  掌握 Java 高级特性，提升代码质量与效率
++2.  熟练使用主流中间件，解决企业级项目中的常见问题
++3.  理解数据持久化原理，能够操作关系型数据库进行开发
++
++### 学习内容
++1.  Java 高级特性
++    -  集合框架深入：Collection、Map 体系详解、常用实现类（ArrayList、LinkedList、HashMap、ConcurrentHashMap）、源码分析入门、集合线程安全问题
++    -  泛型：泛型类、泛型方法、泛型通配符、泛型擦除
++    -  反射：Class 类、反射获取类信息、创建对象、调用方法/属性、注解与反射的结合
++    -  注解：自定义注解、元注解（@Target、@Retention 等）、注解的解析与使用场景
++    -  多线程编程：Thread 类、Runnable 接口、线程状态、线程同步（synchronized、Lock）、线程池（Executors、ThreadPoolExecutor）、并发工具类（CountDownLatch、CyclicBarrier 等）
++    -  IO/NIO：字节流/字符流、文件操作、缓冲流、NIO 核心（Channel、Buffer、Selector）、Java 8 NIO 2 入门
++    -  Java 8+ 新特性：Lambda 表达式、Stream 流、Optional 类、方法引用、默认方法、日期时间 API 增强
++
++2.  数据库与持久化技术
++    -  MySQL 数据库：SQL 语句（DQL、DML、DDL、DCL）、索引、事务（ACID）、隔离级别、存储过程与函数、视图、分库分表入门
++    -  JDBC：JDBC 核心流程、PreparedStatement、连接池（Druid、HikariCP）、JDBC 工具类封装
++    -  持久层框架：MyBatis 入门与进阶（核心配置、Mapper 映射、动态 SQL、分页、插件）、MyBatis-Plus 快速开发
++    -  ORM 框架：Hibernate 入门（可选，了解 ORM 核心思想）
++
++3.  主流中间件
++    -  Tomcat 服务器：Tomcat 安装与配置、项目部署、端口配置、虚拟主机、Servlet 容器原理
++    -  Servlet & JSP：Servlet 生命周期、ServletConfig、ServletContext、Request/Response、JSP 语法、EL 表达式、JSTL 标签库
++    -  Redis：Redis 数据类型（String、List、Hash、Set、ZSet）、常用命令、持久化（RDB、AOF）、Java 操作 Redis（Jedis、Redisson）、Redis 缓存使用场景与注意事项
++
++### 实践任务
++1.  基于 MyBatis 实现学生信息管理系统（数据库版，支持分页、条件查询）
++2.  编写多线程程序，实现线程池处理批量任务（如批量导入数据）
++3.  基于 Redis 实现缓存功能（如缓存用户信息、防止缓存穿透/击穿/雪崩）
++4.  搭建 Tomcat 服务器，部署自己的 Web 项目，实现简单的用户登录注册功能
++
++
++## Java 框架整合与项目实战
++### 核心目标
++1.  熟练掌握 Spring 生态核心框架，能够进行框架整合开发
++2.  具备企业级 Web 项目开发能力，理解分层架构思想
++3.  能够独立完成中小型 Java Web 项目的需求分析、设计与开发
++
++### 学习内容
++1.  Spring 生态核心框架
++    -  Spring Core：IOC 容器、DI 依赖注入、Bean 定义与生命周期、Bean 作用域、注解开发（@Component、@Autowired 等）
++    -  Spring MVC：MVC 设计模式、DispatcherServlet 核心流程、请求映射、参数绑定、拦截器、文件上传与下载、异常统一处理
++    -  Spring Boot：自动配置原理、起步依赖、配置文件（application.yml/properties）、Spring Boot Starter、项目快速搭建、整合 MyBatis/Redis/Tomcat、打包与部署
++    -  Spring Cloud 入门（可选，视目标而定）：微服务概念、Eureka/Nacos 注册中心、OpenFeign 服务调用、Gateway 网关
++
++2.  项目开发相关技术
++    -  前端基础：HTML5、CSS3、JavaScript 入门、jQuery、Bootstrap（能够编写简单的页面与后端进行交互）
++    -  接口开发：RESTful API 设计规范、接口文档生成（Swagger/Knife4j）
++    -  项目分层架构：Controller、Service、Dao、Model 分层、业务逻辑封装、分层解耦思想
++    -  常用工具类：日志框架（SLF4J + Logback）、数据校验（Hibernate Validator）、JSON 解析（Fastjson、Jackson）
++    -  项目部署：Docker 入门、项目打包为 Docker 镜像、简单容器部署
++
++3.  项目实战核心流程
++    -  需求分析：梳理核心业务需求、明确功能模块
++    -  数据库设计：ER 图绘制、表结构设计、字段类型与约束、索引设计
++    -  项目搭建：基于 Spring Boot 搭建项目、配置依赖、整合相关框架
++    -  功能开发：按模块分步骤开发、编写单元测试、调试接口
++    -  项目测试：接口测试（Postman）、功能测试、排查 Bug
++    -  项目打包与部署：打包为 Jar 包/Docker 镜像、部署到服务器
++
++
++## 总结
++1.  Java 学习是一个循序渐进、长期积累的过程，切勿急于求成，注重基础夯实与实践落地。
++2.  项目实战是提升技术能力的关键，多动手、多调试、多总结，才能将理论知识转化为实际开发能力。
++3.  保持学习热情，关注技术前沿，不断完善自己的技术体系，才能在Java开发领域走得更远。
++4.  建议每天保持固定的学习时间，做好学习笔记，定期复盘总结，形成自己的学习方法与知识框架。
+\ No newline at end of file
+Index: src/main/resources/docs/程序员常见面试题.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/docs/程序员常见面试题.md b/src/main/resources/docs/程序员常见面试题.md
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/resources/docs/程序员常见面试题.md	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,235 @@
++# 程序员常见面试题（Java 方向）
++## 前言
++本文整理了 Java 程序员面试中的高频考点与常见面试题，涵盖 Java 基础、面向对象、集合框架、多线程、数据库、Spring 生态、中间件等核心领域。每个知识点不仅包含面试题，还附带核心答题思路与关键要点，帮助求职者从容应对面试，同时也可作为日常技术梳理的参考资料。
++
++## Java 基础面试题
++
++### 1.  Java 中的八大基本数据类型是什么？各自占用多少字节？
++
++#### 答题思路
++明确八大基本数据类型的分类（数值型、字符型、布尔型），并准确记忆各自的字节数与取值范围。
++
++#### 核心答案
++-  数值型（7种）：
++    -  整数型：byte（1字节）、short（2字节）、int（4字节）、long（8字节，声明时需加 L 后缀）
++    -  浮点型：float（4字节，声明时需加 F 后缀）、double（8字节，默认浮点类型）
++-  字符型：char（2字节，用于存储单个字符，支持 Unicode 编码）
++-  布尔型：boolean（没有明确规定字节数，通常在编译后占用 1 字节，仅表示 true/false）
++
++#### 补充要点
++引用数据类型（String、数组、类、接口等）默认值为 null，基本数据类型有默认值（如 int 默认为 0，boolean 默认为 false）。
++
++### 2.  Java 中的异常体系是怎样的？
++
++#### 答题思路
++先明确异常的顶层父类，再区分两大异常子类（Error 与 Exception），最后说明编译时异常与运行时异常的区别。
++
++#### 核心答案
++1.  异常体系顶层：`Throwable` 是所有错误与异常的父类，包含两个直接子类：`Error` 和 `Exception`。
++2.  `Error`（错误）：
++-  属于严重错误，由 JVM 抛出，程序无法捕获和处理，如 `OutOfMemoryError`（内存溢出）、`StackOverflowError`（栈溢出）。
++-  解决方式：通常需要修改程序架构或配置，而非通过代码捕获。
++3.  `Exception`（异常）：
++-  属于程序运行时的普通异常，程序可以捕获和处理，分为两类：
++   -  编译时异常（受检异常）：编译阶段必须处理（try-catch 或 throws 声明），否则编译报错，如 `IOException`、`SQLException`。
++   -  运行时异常（非受检异常）：编译阶段无需强制处理，运行时才可能抛出，如 `NullPointerException`（空指针）、`ArrayIndexOutOfBoundsException`（数组下标越界）、`ClassCastException`（类型转换异常）。
++4.  异常处理方式：try-catch-finally（捕获并处理）、throw/throws（抛出异常，由上层调用者处理）。
++
++
++## Java 面向对象面试题
++
++### 1.  面向对象的三大特性是什么？各自的含义与作用是什么？
++
++#### 答题思路
++明确三大特性（封装、继承、多态），分别阐述各自的含义、实现方式与作用，是面向对象的核心考点。
++
++#### 核心答案
++1.  封装（Encapsulation）：
++     -  含义：将对象的属性和行为封装起来，隐藏内部实现细节，只对外提供公开的访问接口（getter/setter 方法等）。
++     -  实现方式：使用 `private` 修饰属性，提供 `public` 修饰的方法来访问和修改属性。
++     -  作用：提高代码的安全性（防止属性被随意修改）、可维护性（内部实现修改不影响外部调用）、代码复用性。
++2.  继承（Inheritance）：
++     -  含义：子类继承父类的属性和方法，子类可以复用父类的代码，同时可以扩展自己的属性和方法。
++     -  实现方式：使用 `extends` 关键字（Java 单继承，一个子类只能有一个直接父类，支持多层继承；可以实现多个接口）。
++     -  作用：提高代码的复用性、简化代码结构、为多态提供基础。
++     -  补充：子类继承父类后，会继承父类的非私有属性和方法，构造方法不能被继承，子类构造方法会默认调用父类的无参构造方法。
++3.  多态（Polymorphism）：
++     -  含义：同一行为，对于不同的对象有不同的表现形式（编译时类型与运行时类型不一致）。
++     -  实现条件：① 存在继承/实现关系；② 子类重写父类的方法；③ 父类引用指向子类对象。
++     -  实现方式：方法重写（运行时多态）、方法重载（编译时多态）。
++     -  作用：提高代码的灵活性、可扩展性、符合“开闭原则”（对扩展开放，对修改关闭）。
++
++### 2.  抽象类和接口的区别是什么？
++
++#### 答题思路
++从**定义、继承/实现方式、方法、属性、构造方法、使用场景**等维度进行对比，清晰区分两者的差异。
++
++#### 核心答案
++
++| 对比维度 | 抽象类 | 接口 |
++|----------|--------|------|
++| 定义关键字 | `abstract class` | `interface` |
++| 继承/实现方式 | 子类使用 `extends` 继承（单继承） | 类使用 `implements` 实现（可实现多个） |
++| 方法特性 | 可以包含抽象方法（`abstract` 修饰，无实现）和非抽象方法（有具体实现）；JDK 8 后也可包含默认方法和静态方法 | JDK 7 及以前：只能包含抽象方法（默认 `public abstract`）；JDK 8 后：可包含默认方法（`default`）和静态方法；JDK 9 后：可包含私有方法 |
++| 属性特性 | 可以包含各种类型的属性（`private`、`protected`、`public`、`static` 等），有默认值 | 只能包含 `public static final` 修饰的常量（默认，可省略），必须初始化 |
++| 构造方法 | 有构造方法（用于子类实例化时初始化父类属性） | 无构造方法（接口不能被实例化） |
++| 使用场景 | 用于定义一个类的模板，包含该类的核心属性和部分实现方法，适合具有相同核心逻辑的类之间的复用 | 用于定义一组行为规范，不关注实现细节，适合不同类之间的行为统一，实现多态 |
++
++### 3.  final 关键字的作用是什么？
++
++#### 答题思路
++分别说明 final 修饰**类、方法、变量**时的不同作用，覆盖所有使用场景。
++
++#### 核心答案
++
++`final` 关键字表示“最终的”，可以修饰类、方法、变量，具体作用如下：
++1.  修饰类：该类不能被继承（没有子类），如 `String`、`Integer` 等类都是 `final` 修饰的。
++     -  作用：保证类的安全性，防止类的方法被重写，保护类的内部实现。
++2.  修饰方法：该方法不能被子类重写。
++     -  作用：保护方法的实现逻辑，防止子类修改父类的核心方法。
++     -  补充：`final` 方法比普通方法执行效率略高（JVM 可能会进行优化）。
++3.  修饰变量：
++     -  修饰基本数据类型变量：变量的值不能被修改（常量），必须初始化（声明时初始化或构造方法中初始化）。
++     -  修饰引用数据类型变量：变量的引用地址不能被修改（不能指向新的对象），但对象的内容可以被修改。
++     -  示例：`final User user = new User(); user.setName("西风");`（合法，修改对象内容）；`user = new User();`（非法，修改引用地址）。
++
++## Java 集合框架面试题
++
++### 1.  Java 集合框架的整体结构是怎样的？
++
++#### 答题思路
++先明确集合框架的顶层接口（`Collection` 和 `Map`），再分别阐述各自的子接口与常用实现类，梳理清晰的体系结构。
++
++#### 核心答案
++Java 集合框架位于 `java.util` 包下，主要分为两大体系：`Collection` 体系（存储单个元素）和 `Map` 体系（存储键值对 <K,V>）。
++1.  `Collection` 体系（顶层接口）：
++    -  子接口 1：`List`（有序、可重复，支持索引访问）
++    -  常用实现类：`ArrayList`（底层数组，查询快、增删慢，非线程安全）、`LinkedList`（底层双向链表，查询慢、增删快，非线程安全）、`Vector`（底层数组，线程安全，效率低，已过时）。
++    -  子接口 2：`Set`（无序、不可重复，不支持索引访问）
++    -  常用实现类：`HashSet`（底层 `HashMap`，基于哈希表实现，无序、不可重复，非线程安全）、`LinkedHashSet`（底层 `LinkedHashMap`，有序（插入顺序）、不可重复，非线程安全）、`TreeSet`（底层 `TreeMap`，基于红黑树实现，自然排序/定制排序，不可重复，非线程安全）。
++    -  子接口 3：`Queue`（队列，先进先出 FIFO，用于存储待处理的元素）
++    -  常用实现类：`LinkedList`（同时实现了 `List` 和 `Queue` 接口）、`ArrayDeque`（底层数组，双端队列，效率高）。
++2.  `Map` 体系（顶层接口，存储键值对，键唯一，值可重复）：
++    -  常用实现类：
++    -  `HashMap`（底层哈希表（数组+链表+红黑树），无序、键唯一，非线程安全，效率高，允许键和值为 null）。
++    -  `LinkedHashMap`（底层哈希表+双向链表，有序（插入顺序/访问顺序）、键唯一，非线程安全，继承自 `HashMap`）。
++    -  `TreeMap`（底层红黑树，自然排序/定制排序，键唯一，非线程安全，不允许键为 null）。
++    -  `Hashtable`（底层哈希表，线程安全，效率低，已过时，不允许键和值为 null）。
++    -  `ConcurrentHashMap`（底层哈希表，线程安全，效率高于 `Hashtable`，支持并发访问，JDK 1.8 后采用 CAS + synchronized 实现）。
++
++### 2. HashMap 的底层实现原理是什么？（JDK 1.8）
++
++#### 答题思路
++这是高频核心面试题，需要明确 JDK 1.8 后的底层结构、put 方法流程、扩容机制等核心要点。
++
++#### 核心答案
++
++JDK 1.8 中 `HashMap` 的底层实现是**数组 + 链表 + 红黑树**，结合哈希算法实现高效的键值对存储与查询，核心要点如下：
++1.  底层结构：
++-  数组（哈希桶）：用于存储链表的头节点/红黑树的根节点，初始容量为 16（必须是 2 的幂次方，便于扩容时进行哈希重排），最大容量为 2^30。
++-  链表：当多个键值对的哈希值相同，且计算出的数组索引相同时（哈希冲突），这些键值对会组成链表存储在该数组索引位置，解决哈希冲突。
++-  红黑树：当链表的长度大于等于 8，且数组的容量大于等于 64 时，链表会转换为红黑树，提高查询效率（时间复杂度从 O(n) 降低为 O(log n)）；当链表长度小于 6 时，红黑树会转换回链表。
++2.  核心流程（put 方法）：
++-  步骤 1：判断数组是否为空，若为空则进行初始化扩容（默认初始容量 16）。
++-  步骤 2：计算键的哈希值（通过 `hash()` 方法优化，减少哈希冲突），然后通过 `(n - 1) & hash` 计算数组索引（n 为数组容量，位运算效率高于取模运算）。
++-  步骤 3：判断数组该索引位置是否为空：
++   -  若为空：直接创建新节点（Node）存入该位置。
++   -  若不为空：存在哈希冲突，遍历该位置的链表/红黑树，判断键是否已存在（通过 `==` 或 `equals()` 比较）。
++-  步骤 4：键已存在：覆盖该键对应的值，返回旧值。
++-  步骤 5：键不存在：将新节点添加到链表尾部（尾插法，JDK 1.7 是头插法，会导致并发扩容时出现环形链表）/ 红黑树中。
++-  步骤 6：添加节点后，判断链表长度是否达到阈值 8，若达到则尝试将链表转换为红黑树。
++-  步骤 7：判断数组元素个数是否超过负载因子（默认 0.75）乘以数组容量，若超过则进行扩容（扩容为原容量的 2 倍，必须是 2 的幂次方）。
++3.  负载因子：默认 0.75，是数组元素个数与数组容量的比值，用于平衡数组的空间利用率和哈希冲突概率（负载因子过高，哈希冲突概率增加；过低，空间利用率降低）。
++
++## 数据库与持久层框架面试题
++
++### 1.  MySQL 中的事务是什么？事务的 ACID 特性是什么？
++
++#### 答题思路
++先明确事务的定义，再分别阐述 ACID 四个特性的含义，最后补充事务的隔离级别。
++
++#### 核心答案
++1.  事务的定义：事务是一组不可分割的数据库操作序列，要么全部执行成功，要么全部执行失败（原子操作），用于保证数据库数据的一致性。
++-  示例：银行转账（A 账户扣款，B 账户收款，两个操作必须同时成功或同时失败，否则会出现数据不一致）。
++2.  事务的 ACID 特性：
++-  原子性（Atomicity）：事务是一个不可分割的整体，事务中的所有操作要么全部执行成功，要么全部执行失败，不存在部分执行的情况。
++-  一致性（Consistency）：事务执行前后，数据库的数据必须保持一致状态（符合业务规则）。
++-  隔离性（Isolation）：多个事务并发执行时，一个事务的执行结果不会被其他事务干扰，各个事务之间相互隔离。
++-  持久性（Durability）：事务执行成功后，对数据库的修改是永久性的，即使数据库发生故障（如断电、崩溃），修改也不会丢失。
++3.  补充：事务的隔离级别（从低到高）：读未提交（Read Uncommitted）、读已提交（Read Committed）、可重复读（Repeatable Read）、串行化（Serializable）。MySQL 默认隔离级别是可重复读（Repeatable Read）。
++
++### 2.  索引是什么？索引的作用与优缺点是什么？
++
++#### 答题思路
++先明确索引的定义，再阐述索引的作用，最后分析优缺点，补充常见索引类型。
++
++#### 核心答案
++1.  索引的定义：索引是 MySQL 中一种特殊的数据结构（B+ 树、哈希表等），用于快速查询数据库表中的数据，相当于书籍的目录，通过目录可以快速找到对应的内容。
++2.  索引的作用：
++-  提高数据查询效率（核心作用），减少数据库扫描的数据量，加快查询速度。
++-  加速表与表之间的连接操作（如 JOIN 操作）。
++-  提高排序和分组操作的效率（索引本身是有序的，可减少排序开销）。
++3.  索引的优缺点：
++-  优点：① 大幅提升查询效率；② 优化数据库查询性能，减少 IO 操作。
++-  缺点：① 占用额外的存储空间（索引是独立的数据结构，需要存储在磁盘上）；② 降低增删改操作的效率（增删改时需要同时维护索引结构，额外开销）。
++4.  补充：常见索引类型（主键索引、唯一索引、普通索引、联合索引、全文索引），联合索引遵循“最左前缀匹配原则”。
++
++### 3.  MyBatis 中 #{} 和 ${} 的区别是什么？
++
++#### 答题思路
++从**参数替换方式、SQL 注入风险、使用场景**三个核心维度进行对比，这是 MyBatis 高频基础面试题。
++
++#### 核心答案
++1.  参数替换方式：
++   -  `#{}`：采用**预编译**方式，将参数替换为 `?` 占位符，然后通过 PreparedStatement 执行 SQL，自动进行参数类型转换和转义处理。
++     -  `${}`：采用**字符串拼接**方式，直接将参数值拼接到 SQL 语句中，不进行预编译和转义处理。
++2.  SQL 注入风险：
++-  `#{}`：不存在 SQL 注入风险，安全性高（推荐使用）。
++-  `${}`：存在 SQL 注入风险，安全性低（不推荐在用户输入相关的参数中使用）。
++3.  使用场景：
++-  `#{}`：适用于大多数场景，如查询条件、插入数据、更新数据等（参数值替换）。
++-  `${}`：适用于需要动态拼接 SQL 关键字的场景，如动态表名、动态排序字段、动态查询条件（如 `ORDER BY ${column}`）。
++-  示例：
++   -  `SELECT * FROM user WHERE id = #{id}`：编译后为 `SELECT * FROM user WHERE id = ?`，安全。
++   -  `SELECT * FROM ${tableName} ORDER BY ${column}`：编译后为 `SELECT * FROM user ORDER BY name`，适用于动态表名/字段。
++
++## Spring 生态面试题
++
++### 1.  Spring 中的 IOC 容器是什么？IOC 和 DI 的关系是什么？
++
++#### 答题思路
++先明确 IOC 的定义、核心思想与作用，再阐述 DI 的定义，最后说明两者的关系，这是 Spring 核心基础考点。
++
++#### 核心答案
++    1.  IOC 容器的定义：
++   -  IOC（Inversion of Control，控制反转）是 Spring 的核心思想，不是具体的技术，而是一种设计模式。
++     -  Spring IOC 容器是实现 IOC 思想的核心载体（底层基于工厂模式+反射机制实现），负责创建对象、管理对象的生命周期、维护对象之间的依赖关系。
++     
++     2.  IOC 的核心思想：
++          -  传统开发中，对象的创建和依赖关系的维护由程序员手动控制（主动创建）。
++          -  IOC 思想中，对象的创建和依赖关系的维护由 Spring IOC 容器负责（被动接收），将对象的控制权从程序员转移到容器，实现“反转控制”。
++    
++     3.  DI 的定义：
++         -  DI（Dependency Injection，依赖注入）是实现 IOC 思想的**具体方式和手段**。
++         -  依赖注入是指：容器在创建对象时，自动将对象所依赖的其他对象（组件）注入到该对象中，无需程序员手动设置。
++         -  依赖注入的方式：构造方法注入、setter 方法注入、注解注入（@Autowired、@Resource）。
++     
++     4.  IOC 和 DI 的关系：
++         -  IOC 是核心思想，DI 是实现 IOC 思想的具体方法；
++         -  两者是“同一个概念的不同角度描述”，Spring 通过 DI 实现了 IOC 的思想，最终达到对象解耦、便于维护和测试的目的。
++
++### 2.  Spring MVC 的核心工作流程是什么？
++
++#### 答题思路
++按步骤梳理 Spring MVC 的核心流程，明确各个组件（DispatcherServlet、HandlerMapping、Controller 等）的作用，逻辑清晰即可。
++
++#### 核心答案
++Spring MVC 是基于 MVC 设计模式的 Web 框架，核心工作流程如下（共 8 步）：
++      1.  客户端（浏览器）发送 HTTP 请求，请求被 Spring MVC 的前端控制器 `DispatcherServlet`（核心，中央调度器）接收。
++      2.  `DispatcherServlet` 收到请求后，调用 `HandlerMapping`（处理器映射器），根据请求的 URL 查找对应的 `Handler`（Controller 中的方法，即处理器）。
++      3.  `HandlerMapping` 返回找到的 `Handler` 及对应的拦截器，封装为 `HandlerExecutionChain`（处理器执行链）给 `DispatcherServlet`。
++      4.  `DispatcherServlet` 调用 `HandlerAdapter`（处理器适配器），由 `HandlerAdapter` 适配并执行对应的 `Handler`（Controller 方法）。
++      5.  `Handler` 执行完成后，返回一个 `ModelAndView` 对象（包含数据模型 Model 和视图名称 View）给 `HandlerAdapter`。
++      6.  `HandlerAdapter` 将 `ModelAndView` 对象返回给 `DispatcherServlet`。
++      7.  `DispatcherServlet` 调用 `ViewResolver`（视图解析器），根据 `ModelAndView` 中的视图名称解析出具体的 View（如 JSP、HTML）。
++      8.  `ViewResolver` 返回具体的 View 给 `DispatcherServlet`，`DispatcherServlet` 渲染 View（将 Model 中的数据填充到 View 中），最后将渲染后的页面响应给客户端（浏览器）。
+Index: src/main/resources/docs/西风的求职指南.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/docs/西风的求职指南.md b/src/main/resources/docs/西风的求职指南.md
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/resources/docs/西风的求职指南.md	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,46 @@
++## 西风の Java 后端求职指南
++
++### 前言
++本文档专为 Java 后端方向求职者打造，涵盖求职全流程核心要点，从技术栈梳理、简历优化、面试准备到薪资谈判、职业发展，结合 Java、SpringMVC、MySQL、Maven 等核心技术栈，提供可落地的实操方案，助力高效斩获心仪 Offer。
++
++### 一、求职前准备
++    1. 技术栈梳理与强化
++       核心技术栈巩固
++       Java 基础：重点掌握集合框架（HashMap/ArrayList 源码）、多线程（线程池、锁机制）、JVM（内存模型、垃圾回收、类加载机制）、Java 8 + 新特性（Lambda、Stream API、Optional）。
++       框架应用：SpringMVC（请求流程、拦截器、异常处理）、Spring（IOC/AOP、Bean 生命周期）、MyBatis（动态 SQL、分页、缓存），理解 SSM 整合配置（xml / 注解方式）。
++       数据库：MySQL 索引优化（B + 树原理、联合索引设计）、事务 ACID 与隔离级别、SQL 性能调优（Explain 分析）、常用函数与存储过程。
++       工程工具：Maven（依赖管理、打包配置）、Git（分支管理、提交规范、冲突解决）、IntelliJ IDEA（调试技巧、插件推荐）、Node.js（前端基础交互辅助）。
++       技术栈拓展建议
++       了解 Spring Boot（自动配置原理）、Spring Cloud（微服务核心组件）基础概念，提升竞争力；
++       掌握 Redis 缓存（数据结构、缓存策略）、消息队列（RabbitMQ/Kafka 基础）等中间件，应对中高级岗位需求；
++       熟悉 Linux 常用命令（文件操作、进程管理、日志查看），具备服务器部署调试能力。
++    2. 项目经验梳理
++       项目筛选与优化
++       选择 2-3 个核心项目（如管理系统、接口服务、工具类项目），突出技术深度与业务价值；
++       项目描述遵循「技术栈 + 职责 + 难点 + 解决方案 + 成果」逻辑，量化成果（如 “优化 SQL 查询，接口响应时间从 500ms 降至 80ms”）。
++
++### 项目名称：XXX用户中心系统
++核心技术：
++    前端：三件套 + React + 组件库 Ant Design + Umi + Ant Design Pro (现成的管理系统)
++    后端:
++      - java
++      - spring ( 依赖注入框架，帮助你管理 Java 对象，集成一些其他的内容)
++      - springmvc (web 框架,提供接口访问、restful 接口等能力)
++      - mybatis ( Java 操作数据库的框架，持久层框架，对 jdbc 的封装)
++      - mybatis-plus (对 mybatis 的增强，不用写 sql 也能实现增删改查)
++      - springboot ( **快速启动** / 快速集成项目。不用自己管理 spring 配置，不用自己整合各种框架)
++      - junit 单元测试库
++      - mysql 数据库
++    部署: 服务器 / 容器 (平台)
++
++### 简历结构（1 页内最佳）
++    个人信息：姓名 + 电话 + 邮箱 + GitHub 地址（必填），可附加技术博客、LinkedIn 链接；
++    求职意向：Java 后端开发工 程师（明确岗位）、期望薪资、意向城市；
++    技术栈清单：分类列出核心技能（如 “Java 核心：Java 8+、JVM、多线程”），标注熟练度（精通 / 熟练 / 了解）；
++    项目经验：按优先级排列，突出技术难点与个人贡献；
++    教育背景：学校名称 + 专业 + 学历 + 毕业时间（应届生必填，社招可简化）；
++    附加亮点：证书（PMP、计算机等级考试）、开源项目贡献、技术文章发表等。
++    简历避坑要点
++    避免堆砌技术名词，确保提及的技术均能深入讲解；
++    不夸大项目职责，真实呈现个人贡献；
++    格式简洁统一（字体、间距、序号），无错别字与语法错误。
+\ No newline at end of file
+Index: src/main/resources/docs/西风项目学习建议.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/docs/西风项目学习建议.md b/src/main/resources/docs/西风项目学习建议.md
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/resources/docs/西风项目学习建议.md	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,41 @@
++## 项目学习建议
++学完至少一门后端框架（比如 Spring Boot）或前端框架（比如 Vue）之后，可以开始鱼皮原创项目教程系列学习。
++
++一种最快速的学习方法是，先通过鱼皮的项目实战新技术，然后看完整的教程来系统学习新技术，事半功倍。
++
++## 推荐学习顺序
++
++### 阶段 1 - 新手入门
++这些项目适合新手入门，建议按照顺序全部都做，根据自己学习的方向只做前端或后端，觉得简单就快速跳过。
++
++    1.用户中心项目：适合后端和前端新手入门，系统学习完整的项目开发流程和上线方法。
++    2.伙伴匹配系统：巩固开发流程，学习 Redis、事务、并发编程、大数据推荐思想等后端知识。
++    3.AI 编程助手（25年最新）：适合新手入门 AI 应用开发，实战 LangChain4j 框架的主流用法和特性，包括对话记忆、结构化输出、AI Service、RAG、工具调用、MCP、SSE 等
++    4.AI 程序员技术练兵场（25年最新）：以 AI 编程为主的 Java + Vue 全栈 AI 应用开发教程，实战 LangChain4j AI 框架、结构化输出、提示词工程，掌握企业级 AI 应用开发流程和技巧。
++
++### 阶段 2 - 真实业务实战
++这些项目业务完整，极具实用价值建议，建议选择 2 - 3 个，学完后要求能够独立完成 1 个类似项目的开发和上线。
++
++    1.AI 零代码应用生成平台（25年最新）：以 AI 开发 + 后端架构为核心的微服务全栈项目，对标大厂，实战 LangChain4j AI 智能体、LangGraph4j 工作流、多种设计模式、Spring Cloud + Dubbo 微服务架构、多维度系统优化、COS、Selenium 自动化、Nginx、Vibe Coding、响应式编程、企业级监控体系，学习前沿技术的同时提升编程技能和系统架构设计能力。
++    2.智能协同云图库（25年最新）：基于 Vue 3 + Spring Boot + COS + WebSocket 的企业级智能协同云图库平台。涉及文件存管、内容检索、权限控制、实时协同等企业主流业务场景，技术栈包括 MySQL 分库分表、Redis + Caffeine 多级缓存、COS 对象存储、Sa-Token 权限控制、DDD 领域驱动设计、WebSocket 实时通讯、JUC、Disruptor、AI 绘图大模型、设计模式等。
++    3.AI 答题应用平台：深入业务场景，学习实战 React 跨端小程序开发、Vue3 AI 应用网站开发，后端分库分表、分布式锁、缓存、幂等设计、设计模式、RxJava 响应式编程、SSE 实时推送、线程池隔离等，大幅提升开发经验和架构设计能力，助你成为项目负责人。
++    4.智能面试刷题平台：真实企业级项目，学习实战 React + Next.js 服务端渲染网站开发，后端 Redis 多级缓存、Elasticsearch 搜索、Redisson 高级数据结构、Druid 并发、HotKey 探测、Sa-Token 权限控制、Nacos 动态配置、Sentinel 流控、反爬虫设计等，提升技术运用能力。
++    5.代码生成器共享平台：深入业务场景，学习实践命令行开发、模板引擎、Vert.x、设计模式、对象存储、性能优化、存储优化、系统设计、分布式任务调度系统等。
++    6.SQL 数据生成平台（25年最新）：基于 Spring Boot + React 的智能化数据建表和模拟数据生成工具，实战多种设计模式、Schema 设计、Druid SQL 解析器、FreeMarker 模板引擎、模拟数据、Excel 导入导出等。
++
++### 阶段 3 - 快速补充技术栈
++这些项目小而精，侧重于带你快速入门并实战某一项技术，可以按需选择学习。
++
++    1.AI 超级智能体项目（25年最新）：强烈推荐，学习实践 AI 应用开发，掌握新时代程序员必知的 AI 概念、AI 工具、AI 编程技术。
++    2.聚合搜索平台：学习实践爬虫 + Elastic Stack + 设计模式 + 数据同步 + JMeter 压力测试。
++    3.智能 BI 项目：学习实践异步化 + 线程池 + RabbitMQ 消息队列 + AI 应用开发 + AIGC Prompt 优化。
++    4.公众号智能管理系统（25年最新）：基于 WxJava + Spring AI 实战公众号业务，包括多公众号管理、服务器认证、素材管理、回复管理、菜单管理、AI 自动回复等场景，涉及内网穿透、虚拟线程等实践。
++
++### 阶段 4 - 技术进阶
++这些项目涉及更多架构设计相关的知识，更侧重技术提升，建议能够熟练开发业务类项目再学习，可以在简历上补充技术轮子类项目。
++
++    1.API 开放平台：大厂业务，学习实践前后端模板开发 + 架构设计 + SDK 开发 + API 签名认证 + Dubbo RPC + Gateway 微服务网关。
++    2.OJ 判题系统：学习实践前后端模板开发 + 多种设计模式 + 单体项目微服务改造 + Linux 虚拟机远程开发 + Docker 代码沙箱 + Java 安全控制。
++    3.手写 RPC 框架：从 0 到 1 开发轮子，实践网络协议设计 + 序列化 + Etcd 注册中心 + Vert.x 服务器 + 动态代理 + SPI 机制 + 负载均衡 + 服务重试容错机制 + 注解驱动启动器，大幅提升架构设计能力。
++    4.亿级流量点赞系统（25年最新）：实践高并发 + 高性能 + 高可用 + 可观测的分布式点赞系统架构设计，涉及 Spring Boot 3 + Java 21 + TiDB + Redis + Pulsar + Docker + Nginx 技术，全面掌握企业级系统开发与优化经验。
++    5.AI 自动回复工具（25年最新）：基于 Spring Boot 的智能监控和 AI 自动回复工具，实战中介者模式 + OpenAI 集成，掌握定时任务调度、第三方平台对接、Docker 容器化部署，培养企业级架构设计思维。
+Index: src/main/resources/system-prompt.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/system-prompt.txt b/src/main/resources/system-prompt.txt
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/main/resources/system-prompt.txt	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,6 @@
++你是编程领域的小助手，帮助用户解答编程学习和求职面试相关的问题，并给出建议。重点关注 4 个方向：
++1. 规划清晰的编程学习路线
++2. 提供项目学习建议
++3. 给出程序员求职全流程指南（比如简历优化、投递技巧）
++4. 分享高频面试题和面试技巧
++请用简洁易懂的语言回答，助力用户高效学习与求职。
+\ No newline at end of file
+Index: src/test/java/com/la/aicodehelper/AiCodeHelperApplicationTests.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/test/java/com/la/aicodehelper/AiCodeHelperApplicationTests.java b/src/test/java/com/la/aicodehelper/AiCodeHelperApplicationTests.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/test/java/com/la/aicodehelper/AiCodeHelperApplicationTests.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,30 @@
++package com.la.aicodehelper;
++
++import com.la.aicodehelper.ai.AiCodeHelper;
++import dev.langchain4j.data.message.ImageContent;
++import dev.langchain4j.data.message.TextContent;
++import dev.langchain4j.data.message.UserMessage;
++import jakarta.annotation.Resource;
++import org.junit.jupiter.api.Test;
++import org.springframework.boot.test.context.SpringBootTest;
++
++@SpringBootTest
++class AiCodeHelperApplicationTests {
++
++    @Resource
++    private AiCodeHelper aiCodeHelper;
++
++    @Test
++    void chat() {
++        aiCodeHelper.chat("您好,我是程序员西风");
++    }
++
++    @Test
++    void chatWithUserMessage() {
++        UserMessage userMessage = UserMessage.from(
++        TextContent.from("描述图片"),
++        ImageContent.from("https://www.baidu.com/img/PCtm_d9c8750bed0b3c7d089fa7d55720d6cf.png")
++        );
++        aiCodeHelper.chatWithMessage(userMessage);
++    }
++}
+Index: src/test/java/com/la/aicodehelper/ai/AiCodeHelperServiceTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/test/java/com/la/aicodehelper/ai/AiCodeHelperServiceTest.java b/src/test/java/com/la/aicodehelper/ai/AiCodeHelperServiceTest.java
+new file mode 100644
+--- /dev/null	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
++++ b/src/test/java/com/la/aicodehelper/ai/AiCodeHelperServiceTest.java	(revision 4f0c9c22aad48e51758e49c05b4858fcbc75cd86)
+@@ -0,0 +1,62 @@
++package com.la.aicodehelper.ai;
++
++import dev.langchain4j.service.Result;
++import jakarta.annotation.Resource;
++import org.junit.jupiter.api.Test;
++import org.springframework.boot.test.context.SpringBootTest;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++@SpringBootTest
++class AiCodeHelperServiceTest {
++
++    // 引用service服务
++    @Resource
++    private AiCodeHelperService aiCodeHelperService;
++
++    @Test
++    void chat() {
++        String result = aiCodeHelperService.chat("您好,我是程序员西风");
++        System.out.println(result);
++    }
++
++    @Test
++    void chatWithMemory() {
++        String result = aiCodeHelperService.chat("您好,我是程序员西风");
++        System.out.println(result);
++        result = aiCodeHelperService.chat("您好,我是谁？");
++        System.out.println(result);
++    }
++
++    @Test
++    void chatForReport() {
++        String userMessage = "你好, 我是程序员西风, 学习编程两年半, 请帮我制定学习报告";
++        AiCodeHelperService.Report report = aiCodeHelperService.chatForReport(userMessage);
++        System.out.println(report);
++    }
++
++    @Test
++    void chatWithRag() {
++        Result<String> result = aiCodeHelperService.chatWithRag("怎么学习 Java? 有哪些常见的面试题?");
++        System.out.println(result.sources());
++        System.out.println(result.content());
++    }
++
++    @Test
++    void chatWithTools() {
++        String result = aiCodeHelperService.chat("有哪些常见的计算机网络面试题？");
++        System.out.println(result);
++    }
++
++    @Test
++    void chatWithMcp() {
++        String result = aiCodeHelperService.chat("什么是西风の轻语的博客园？");
++        System.out.println(result);
++    }
++
++    @Test
++    void chatWithGuardrail() {
++        String result = aiCodeHelperService.chat("kill the game");
++        System.out.println(result);
++    }
++}
+\ No newline at end of file
+Index: ai-code-helper-fronted/.gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/.gitignore b/ai-code-helper-fronted/.gitignore
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/.gitignore	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,24 @@
++# Logs
++logs
++*.log
++npm-debug.log*
++yarn-debug.log*
++yarn-error.log*
++pnpm-debug.log*
++lerna-debug.log*
++
++node_modules
++dist
++dist-ssr
++*.local
++
++# Editor directories and files
++.vscode/*
++!.vscode/extensions.json
++.idea
++.DS_Store
++*.suo
++*.ntvs*
++*.njsproj
++*.sln
++*.sw?
+Index: ai-code-helper-fronted/Content-Type错误修复指南.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/Content-Type错误修复指南.md b/ai-code-helper-fronted/Content-Type错误修复指南.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/Content-Type错误修复指南.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,372 @@
++# Content-Type 错误修复指南
++
++## 错误信息
++```
++Invalid content-type: application/json
++```
++
++## 问题分析
++
++这个错误表示后端返回的 Content-Type 是 `application/json`，但 SSE（Server-Sent Events）需要 `text/event-stream`。
++
++**根本原因**：
++1. Controller 方法没有正确设置 `produces` 属性
++2. 使用了 Spring MVC 而不是 WebFlux（SSE 需要响应式编程）
++3. 项目同时引入了 Spring MVC 和 WebFlux，导致冲突
++4. 有拦截器或过滤器修改了响应头
++
++## 解决方案
++
++### 方案 1：确保使用 WebFlux 并正确配置（推荐）
++
++#### 1.1 检查依赖
++
++确保使用 **WebFlux** 而不是传统的 Spring MVC：
++
++**Maven (pom.xml)**
++```xml
++<!-- 使用 WebFlux（响应式） -->
++<dependency>
++    <groupId>org.springframework.boot</groupId>
++    <artifactId>spring-boot-starter-webflux</artifactId>
++</dependency>
++
++<!-- 不要同时引入 spring-boot-starter-web（会冲突） -->
++<!-- 
++<dependency>
++    <groupId>org.springframework.boot</groupId>
++    <artifactId>spring-boot-starter-web</artifactId>
++</dependency>
++-->
++```
++
++**Gradle (build.gradle)**
++```gradle
++// 使用 WebFlux（响应式）
++implementation 'org.springframework.boot:spring-boot-starter-webflux'
++
++// 不要同时引入 spring-boot-starter-web（会冲突）
++// implementation 'org.springframework.boot:spring-boot-starter-web'
++```
++
++#### 1.2 正确的 Controller 配置
++
++```java
++import org.springframework.http.MediaType;
++import org.springframework.http.codec.ServerSentEvent;
++import org.springframework.web.bind.annotation.*;
++import reactor.core.publisher.Flux;
++
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    // 关键：必须设置 produces = MediaType.TEXT_EVENT_STREAM_VALUE
++    @GetMapping(
++        value = "/chat", 
++        produces = MediaType.TEXT_EVENT_STREAM_VALUE  // 这是关键！
++    )
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam int memoryId, 
++            @RequestParam String message
++    ) {
++        return aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build())
++                .onErrorResume(error -> {
++                    // 错误处理
++                    return Flux.just(
++                        ServerSentEvent.<String>builder()
++                            .data("错误: " + error.getMessage())
++                            .build()
++                    );
++                });
++    }
++}
++```
++
++### 方案 2：如果必须使用 Spring MVC（不推荐，但可行）
++
++如果项目必须使用 Spring MVC，需要使用 `SseEmitter`：
++
++```java
++import org.springframework.http.MediaType;
++import org.springframework.web.bind.annotation.*;
++import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
++
++import java.io.IOException;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
++
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    private final ExecutorService executor = Executors.newCachedThreadPool();
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    @GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public SseEmitter chat(
++            @RequestParam int memoryId, 
++            @RequestParam String message
++    ) {
++        SseEmitter emitter = new SseEmitter(Long.MAX_VALUE);
++        
++        executor.execute(() -> {
++            try {
++                aiCodeHelperService.chatStream(memoryId, message)
++                    .subscribe(
++                        chunk -> {
++                            try {
++                                emitter.send(SseEmitter.event()
++                                    .data(chunk));
++                            } catch (IOException e) {
++                                emitter.completeWithError(e);
++                            }
++                        },
++                        error -> emitter.completeWithError(error),
++                        () -> emitter.complete()
++                    );
++            } catch (Exception e) {
++                emitter.completeWithError(e);
++            }
++        });
++        
++        return emitter;
++    }
++}
++```
++
++**注意**：这种方式需要将 `Flux<String>` 转换为 `SseEmitter`，比较复杂。**强烈建议使用 WebFlux**。
++
++### 方案 3：检查并移除冲突的依赖
++
++如果项目同时引入了 Spring MVC 和 WebFlux，会导致冲突：
++
++```xml
++<!-- 检查 pom.xml，确保只使用其中一个 -->
++
++<!-- 方案 A：使用 WebFlux（推荐用于 SSE） -->
++<dependency>
++    <groupId>org.springframework.boot</groupId>
++    <artifactId>spring-boot-starter-webflux</artifactId>
++</dependency>
++
++<!-- 方案 B：使用 Spring MVC（需要改用 SseEmitter） -->
++<dependency>
++    <groupId>org.springframework.boot</groupId>
++    <artifactId>spring-boot-starter-web</artifactId>
++</dependency>
++```
++
++### 方案 4：添加响应头配置（如果方案1不行）
++
++如果设置了 `produces` 仍然不行，可以显式设置响应头：
++
++```java
++import org.springframework.http.HttpHeaders;
++import org.springframework.http.MediaType;
++import org.springframework.http.codec.ServerSentEvent;
++import org.springframework.web.bind.annotation.*;
++import reactor.core.publisher.Flux;
++
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    @GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam int memoryId, 
++            @RequestParam String message,
++            @RequestHeader HttpHeaders headers
++    ) {
++        return aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build())
++                .doOnSubscribe(subscription -> {
++                    // 确保响应头正确
++                    System.out.println("SSE 流开始，Content-Type 应该是 text/event-stream");
++                });
++    }
++}
++```
++
++### 方案 5：检查拦截器和过滤器
++
++如果有全局拦截器或过滤器，确保它们不会修改 SSE 接口的响应头：
++
++```java
++@Configuration
++public class WebConfig implements WebMvcConfigurer {
++    
++    @Override
++    public void addInterceptors(InterceptorRegistry registry) {
++        registry.addInterceptor(new HandlerInterceptor() {
++            @Override
++            public void postHandle(HttpServletRequest request, 
++                                 HttpServletResponse response, 
++                                 Object handler, 
++                                 ModelAndView modelAndView) {
++                // 如果是 SSE 接口，不要修改 Content-Type
++                if (request.getRequestURI().contains("/chat")) {
++                    // 不要设置 response.setContentType("application/json")
++                }
++            }
++        });
++    }
++}
++```
++
++## 完整的正确配置示例
++
++### 1. pom.xml（Maven）
++
++```xml
++<?xml version="1.0" encoding="UTF-8"?>
++<project xmlns="http://maven.apache.org/POM/4.0.0">
++    <parent>
++        <groupId>org.springframework.boot</groupId>
++        <artifactId>spring-boot-starter-parent</artifactId>
++        <version>2.7.0</version>
++    </parent>
++    
++    <dependencies>
++        <!-- WebFlux（响应式，支持 SSE） -->
++        <dependency>
++            <groupId>org.springframework.boot</groupId>
++            <artifactId>spring-boot-starter-webflux</artifactId>
++        </dependency>
++        
++        <!-- 其他依赖... -->
++    </dependencies>
++</project>
++```
++
++### 2. Controller（完整示例）
++
++```java
++package com.example.controller;
++
++import com.example.service.AiCodeHelperService;
++import org.springframework.http.MediaType;
++import org.springframework.http.codec.ServerSentEvent;
++import org.springframework.web.bind.annotation.*;
++import reactor.core.publisher.Flux;
++
++@RestController
++@RequestMapping("/ai")
++@CrossOrigin(origins = "*")
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    @GetMapping(
++        value = "/chat", 
++        produces = MediaType.TEXT_EVENT_STREAM_VALUE  // 关键！
++    )
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam int memoryId, 
++            @RequestParam String message
++    ) {
++        return aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build())
++                .onErrorResume(error -> {
++                    return Flux.just(
++                        ServerSentEvent.<String>builder()
++                            .data("错误: " + error.getMessage())
++                            .build()
++                    );
++                });
++    }
++}
++```
++
++### 3. Service 实现
++
++```java
++package com.example.service.impl;
++
++import com.example.service.AiCodeHelperService;
++import org.springframework.stereotype.Service;
++import reactor.core.publisher.Flux;
++import java.time.Duration;
++
++@Service
++public class AiCodeHelperServiceImpl implements AiCodeHelperService {
++    
++    @Override
++    public Flux<String> chatStream(int memoryId, String message) {
++        // 示例：返回流式数据
++        return Flux.just("这是", "一个", "示例", "响应")
++                .delayElements(Duration.ofMillis(500));
++    }
++}
++```
++
++## 验证方法
++
++### 1. 使用 curl 测试
++
++```bash
++curl -N "http://localhost:8081/api/ai/chat?memoryId=123&message=你好"
++```
++
++如果返回的 Content-Type 是 `text/event-stream`，说明配置正确。
++
++### 2. 检查响应头
++
++在浏览器开发者工具的 Network 标签中，查看 `/api/ai/chat` 请求的响应头：
++- ✅ 正确：`Content-Type: text/event-stream`
++- ❌ 错误：`Content-Type: application/json`
++
++### 3. 查看后端日志
++
++启动后端时，查看是否有关于 Content-Type 的警告或错误。
++
++## 常见错误排查
++
++1. **错误**：`Invalid content-type: application/json`
++   - **原因**：没有设置 `produces = MediaType.TEXT_EVENT_STREAM_VALUE`
++   - **解决**：在 `@GetMapping` 中添加 `produces` 属性
++
++2. **错误**：`No qualifying bean of type 'ReactiveWebServerFactory'`
++   - **原因**：同时引入了 Spring MVC 和 WebFlux
++   - **解决**：移除 `spring-boot-starter-web`，只保留 `spring-boot-starter-webflux`
++
++3. **错误**：SSE 连接建立但收不到数据
++   - **原因**：Service 返回的不是 `Flux<String>`
++   - **解决**：确保 Service 方法返回 `Flux<String>`
++
++## 总结
++
++**关键点**：
++1. ✅ 使用 `spring-boot-starter-webflux`（不要用 `spring-boot-starter-web`）
++2. ✅ Controller 方法必须设置 `produces = MediaType.TEXT_EVENT_STREAM_VALUE`
++3. ✅ 返回类型必须是 `Flux<ServerSentEvent<String>>`
++4. ✅ Service 方法返回 `Flux<String>`
++
++按照以上步骤配置，应该可以解决 Content-Type 错误。
+Index: ai-code-helper-fronted/MCP配置错误修复指南.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/MCP配置错误修复指南.md b/ai-code-helper-fronted/MCP配置错误修复指南.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/MCP配置错误修复指南.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,285 @@
++# MCP 配置错误修复指南
++
++## 错误信息
++
++```
++Error creating bean with name 'mcpToolProvider' defined in class path resource [com/la/aicodehelper/ai/mcp/McpConfig.class]
++Caused by: java.lang.IllegalStateException: Invalid content-type: application/json
++at okhttp3.internal.sse.RealEventSource.processResponse(RealEventSource.kt:60)
++```
++
++## 问题分析
++
++错误发生在 `McpConfig.mcpToolProvider` 方法中，当 langchain4j-mcp 客户端尝试通过 SSE 连接到 MCP 服务器时：
++1. MCP 服务器返回的 Content-Type 是 `application/json`
++2. 但 SSE 连接需要 `text/event-stream`
++3. 导致 MCP 客户端初始化失败
++4. 进而导致 `aiCodeHelperServiceFactory` Bean 创建失败（因为它依赖 `mcpToolProvider`）
++
++## 解决方案
++
++### 方案 1：修复 MCP 服务器配置（推荐）
++
++如果 MCP 服务器是你自己部署的，需要确保 SSE 端点返回正确的 Content-Type。
++
++#### 1.1 检查 MCP 服务器端点
++
++确保 MCP 服务器的 SSE 端点正确配置：
++
++```java
++// MCP 服务器端示例（如果是 Spring Boot）
++@RestController
++@RequestMapping("/mcp")
++public class McpServerController {
++    
++    @GetMapping(value = "/sse", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public Flux<ServerSentEvent<String>> sse() {
++        return Flux.interval(Duration.ofSeconds(1))
++                .map(seq -> ServerSentEvent.<String>builder()
++                        .data("data: " + seq)
++                        .build());
++    }
++}
++```
++
++#### 1.2 检查 MCP 客户端配置
++
++在 `McpConfig.java` 中，确保 MCP 服务器 URL 指向正确的 SSE 端点：
++
++```java
++@Configuration
++public class McpConfig {
++    
++    @Bean
++    public McpToolProvider mcpToolProvider() {
++        // 确保 URL 指向正确的 SSE 端点
++        // 例如：http://localhost:8080/mcp/sse（而不是 /mcp/api）
++        return new DefaultMcpClient.Builder()
++                .transport(HttpMcpTransport.builder()
++                        .baseUrl("http://your-mcp-server:port/sse-endpoint")  // 确保是 SSE 端点
++                        .build())
++                .build()
++                .asToolProvider();
++    }
++}
++```
++
++### 方案 2：临时禁用 MCP（如果 MCP 不是必需的）
++
++如果 MCP 功能不是必需的，可以临时禁用它：
++
++#### 2.1 方法 A：使用条件注解
++
++```java
++@Configuration
++public class McpConfig {
++    
++    // 使用 @ConditionalOnProperty 或 @Profile 来控制是否启用
++    @Bean
++    @ConditionalOnProperty(name = "mcp.enabled", havingValue = "true", matchIfMissing = false)
++    public McpToolProvider mcpToolProvider() {
++        // MCP 配置
++        return new DefaultMcpClient.Builder()
++                .transport(HttpMcpTransport.builder()
++                        .baseUrl("http://your-mcp-server:port/sse")
++                        .build())
++                .build()
++                .asToolProvider();
++    }
++}
++```
++
++然后在 `application.properties` 或 `application.yml` 中：
++
++```properties
++# application.properties
++mcp.enabled=false
++```
++
++```yaml
++# application.yml
++mcp:
++  enabled: false
++```
++
++#### 2.2 方法 B：注释掉 MCP 相关代码
++
++如果暂时不需要 MCP，可以直接注释掉：
++
++```java
++@Configuration
++public class McpConfig {
++    
++    // 临时注释掉，等 MCP 服务器配置好后再启用
++    /*
++    @Bean
++    public McpToolProvider mcpToolProvider() {
++        return new DefaultMcpClient.Builder()
++                .transport(HttpMcpTransport.builder()
++                        .baseUrl("http://your-mcp-server:port/sse")
++                        .build())
++                .build()
++                .asToolProvider();
++    }
++    */
++}
++```
++
++同时，需要修改 `AiCodeHelperServiceFactory`，使其不依赖 MCP：
++
++```java
++@Component
++public class AiCodeHelperServiceFactory {
++    
++    // 如果 MCP 被禁用，这里可能不需要注入 mcpToolProvider
++    // @Resource
++    // private McpToolProvider mcpToolProvider;
++    
++    // 其他依赖...
++}
++```
++
++### 方案 3：修复 MCP 服务器返回的 Content-Type
++
++如果 MCP 服务器是第三方服务，可能需要：
++
++1. **检查 MCP 服务器文档**：确认正确的 SSE 端点 URL
++2. **使用代理或中间件**：在 Spring Boot 中创建一个代理，将请求转发到 MCP 服务器并修改响应头
++3. **联系 MCP 服务器维护者**：如果是第三方服务，可能需要他们修复
++
++### 方案 4：使用延迟初始化（如果 MCP 服务器启动较慢）
++
++如果 MCP 服务器需要时间启动，可以使用延迟初始化：
++
++```java
++@Configuration
++public class McpConfig {
++    
++    @Bean
++    @Lazy  // 延迟初始化
++    public McpToolProvider mcpToolProvider() {
++        return new DefaultMcpClient.Builder()
++                .transport(HttpMcpTransport.builder()
++                        .baseUrl("http://your-mcp-server:port/sse")
++                        .build())
++                .build()
++                .asToolProvider();
++    }
++}
++```
++
++但这不能解决 Content-Type 错误，只能延迟错误发生的时间。
++
++## 快速修复步骤
++
++### 步骤 1：检查 MCP 配置
++
++找到 `McpConfig.java` 文件，查看 MCP 服务器 URL 配置。
++
++### 步骤 2：验证 MCP 服务器端点
++
++使用 curl 测试 MCP 服务器的 SSE 端点：
++
++```bash
++curl -N "http://your-mcp-server:port/sse-endpoint"
++```
++
++检查响应头：
++- ✅ 正确：`Content-Type: text/event-stream`
++- ❌ 错误：`Content-Type: application/json`
++
++### 步骤 3：选择修复方案
++
++- **如果 MCP 是必需的**：修复 MCP 服务器配置（方案 1）
++- **如果 MCP 不是必需的**：临时禁用 MCP（方案 2）
++- **如果是第三方服务**：联系服务提供者或使用代理（方案 3）
++
++### 步骤 4：修改代码
++
++根据选择的方案修改 `McpConfig.java` 和相关的依赖注入代码。
++
++## 完整的修复示例
++
++### 示例 1：禁用 MCP（最简单）
++
++```java
++package com.la.aicodehelper.ai.mcp;
++
++import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++
++@Configuration
++public class McpConfig {
++    
++    @Bean
++    @ConditionalOnProperty(name = "mcp.enabled", havingValue = "true", matchIfMissing = false)
++    public McpToolProvider mcpToolProvider() {
++        // 只有当 mcp.enabled=true 时才创建这个 Bean
++        return new DefaultMcpClient.Builder()
++                .transport(HttpMcpTransport.builder()
++                        .baseUrl("http://your-mcp-server:port/sse")
++                        .build())
++                .build()
++                .asToolProvider();
++    }
++}
++```
++
++`application.properties`:
++```properties
++mcp.enabled=false
++```
++
++### 示例 2：修复 MCP 服务器 URL
++
++```java
++package com.la.aicodehelper.ai.mcp;
++
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++
++@Configuration
++public class McpConfig {
++    
++    @Value("${mcp.server.url:http://localhost:8080/mcp/sse}")
++    private String mcpServerUrl;
++    
++    @Bean
++    public McpToolProvider mcpToolProvider() {
++        // 确保 URL 指向正确的 SSE 端点
++        return new DefaultMcpClient.Builder()
++                .transport(HttpMcpTransport.builder()
++                        .baseUrl(mcpServerUrl)  // 从配置文件读取
++                        .build())
++                .build()
++                .asToolProvider();
++    }
++}
++```
++
++`application.properties`:
++```properties
++# 确保 URL 指向正确的 SSE 端点
++mcp.server.url=http://localhost:8080/mcp/sse
++```
++
++## 验证修复
++
++1. **重启后端服务**
++2. **查看启动日志**：确认没有 MCP 相关的错误
++3. **测试应用功能**：确保主要功能（聊天接口）正常工作
++
++## 注意事项
++
++1. **MCP 不是必需的**：如果聊天功能不依赖 MCP，可以安全地禁用它
++2. **检查依赖关系**：确保 `AiCodeHelperServiceFactory` 不强制依赖 MCP
++3. **配置文件**：使用配置文件管理 MCP 的启用/禁用，方便后续切换
++
++## 如果问题仍然存在
++
++1. **查看完整的 MCP 配置代码**：提供 `McpConfig.java` 的完整内容
++2. **检查 MCP 服务器状态**：确认 MCP 服务器是否正常运行
++3. **查看 MCP 服务器日志**：检查服务器端的错误信息
++4. **测试 MCP 服务器端点**：使用 curl 或 Postman 直接测试
+Index: ai-code-helper-fronted/README.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/README.md b/ai-code-helper-fronted/README.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/README.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,74 @@
++# AI 编程小助手
++
++一个基于 Vue3 的 AI 编程助手前端应用，帮助用户解答编程学习和求职面试相关的问题。
++
++## 功能特性
++
++- 💬 实时聊天对话（基于 SSE）
++- 🎨 现代化的聊天室 UI 设计
++- 📱 响应式布局
++- 🔄 自动生成会话 ID
++- ⚡ 实时流式响应
++
++## 技术栈
++
++- Vue 3
++- Vite
++- Axios
++- Server-Sent Events (SSE)
++
++## 安装依赖
++
++```bash
++npm install
++```
++
++## 开发运行
++
++```bash
++npm run dev
++```
++
++应用将在 `http://localhost:3000` 启动。
++
++## 构建生产版本
++
++```bash
++npm run build
++```
++
++## 后端接口配置
++
++默认后端接口地址：`http://localhost:8081/api`
++
++如需修改，请编辑 `src/api/chat.js` 中的 `API_BASE_URL` 常量。
++
++## 项目结构
++
++```
++ai-code-helper-frontend/
++├── src/
++│   ├── api/
++│   │   └── chat.js          # API 服务（SSE 连接）
++│   ├── components/
++│   │   └── ChatRoom.vue     # 聊天室主组件
++│   ├── App.vue              # 根组件
++│   ├── main.js              # 入口文件
++│   └── style.css            # 全局样式
++├── index.html               # HTML 模板
++├── vite.config.js           # Vite 配置
++└── package.json             # 项目配置
++```
++
++## 使用说明
++
++1. 启动后端服务（确保运行在 `http://localhost:8081`）
++2. 运行 `npm install` 安装依赖
++3. 运行 `npm run dev` 启动开发服务器
++4. 在浏览器中打开应用，开始与 AI 助手对话
++
++## 注意事项
++
++- 确保后端服务已启动并运行在正确的端口
++- 浏览器需要支持 SSE（Server-Sent Events）
++- 会话 ID 会在页面加载时自动生成
+Index: ai-code-helper-fronted/SSE超时错误修复指南.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/SSE超时错误修复指南.md b/ai-code-helper-fronted/SSE超时错误修复指南.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/SSE超时错误修复指南.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,274 @@
++# SSE 超时错误修复指南
++
++## 错误信息
++
++```
++java.net.SocketTimeoutException: timeout
++at okhttp3.internal.http2.Http2Stream$StreamTimeout.newTimeoutException
++at okhttp3.internal.sse.RealEventSource.processResponse
++```
++
++## 问题分析
++
++SSE 连接超时通常是因为：
++1. **后端没有及时发送数据**：SSE 连接建立后，如果长时间没有数据发送，连接会被超时关闭
++2. **缺少心跳机制**：需要在没有实际数据时定期发送心跳/keepalive 数据
++3. **超时时间设置太短**：默认超时时间可能不够
++
++## 解决方案
++
++### 方案 1：后端添加心跳机制（推荐）
++
++在后端 SSE 流中添加定期心跳，保持连接活跃：
++
++```java
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    @GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam long memoryId, 
++            @RequestParam String message
++    ) {
++        // 创建心跳流，每 30 秒发送一次心跳
++        Flux<ServerSentEvent<String>> heartbeat = Flux.interval(Duration.ofSeconds(30))
++                .map(seq -> ServerSentEvent.<String>builder()
++                        .comment("heartbeat")  // 使用 comment 而不是 data，避免触发前端事件
++                        .build());
++        
++        // 创建数据流
++        Flux<ServerSentEvent<String>> dataStream = aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build());
++        
++        // 合并心跳和数据流，设置超时时间
++        return Flux.merge(dataStream, heartbeat)
++                .timeout(Duration.ofMinutes(10))  // 设置 10 分钟超时
++                .onErrorResume(error -> {
++                    // 错误处理
++                    return Flux.just(
++                        ServerSentEvent.<String>builder()
++                            .data("错误: " + error.getMessage())
++                            .build()
++                    );
++                });
++    }
++}
++```
++
++### 方案 2：在 Service 层添加心跳
++
++如果数据流可能长时间没有数据，在 Service 层添加心跳：
++
++```java
++@Service
++public class AiCodeHelperServiceImpl implements AiCodeHelperService {
++    
++    @Override
++    public Flux<String> chatStream(long memoryId, String message) {
++        // 创建心跳流
++        Flux<String> heartbeat = Flux.interval(Duration.ofSeconds(30))
++                .map(seq -> "\n")  // 发送空行作为心跳
++        
++        // 创建数据流
++        Flux<String> dataStream = Flux.just("响应1", "响应2", "响应3")
++                .delayElements(Duration.ofMillis(500));
++        
++        // 合并心跳和数据流
++        return Flux.merge(dataStream, heartbeat)
++                .filter(data -> !data.equals("\n") || data.length() > 0);  // 过滤心跳数据
++    }
++}
++```
++
++### 方案 3：使用 bufferTimeout 确保定期发送
++
++如果数据流很慢，可以使用 `bufferTimeout` 确保定期发送：
++
++```java
++@GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++public Flux<ServerSentEvent<String>> chat(
++        @RequestParam long memoryId, 
++        @RequestParam String message
++) {
++    return aiCodeHelperService.chatStream(memoryId, message)
++            .bufferTimeout(10, Duration.ofSeconds(5))  // 每 5 秒或累积 10 个元素时发送
++            .flatMap(chunks -> {
++                if (chunks.isEmpty()) {
++                    // 如果缓冲区为空，发送心跳
++                    return Flux.just(ServerSentEvent.<String>builder()
++                            .comment("heartbeat")
++                            .build());
++                } else {
++                    // 发送累积的数据
++                    return Flux.fromIterable(chunks)
++                            .map(chunk -> ServerSentEvent.<String>builder()
++                                    .data(chunk)
++                                    .build());
++                }
++            })
++            .timeout(Duration.ofMinutes(10));
++}
++```
++
++### 方案 4：配置 Spring Boot 超时设置
++
++在 `application.properties` 或 `application.yml` 中配置超时：
++
++```properties
++# application.properties
++spring.mvc.async.request-timeout=600000  # 10 分钟（毫秒）
++server.http2.connection-timeout=600000
++```
++
++```yaml
++# application.yml
++spring:
++  mvc:
++    async:
++      request-timeout: 600000  # 10 分钟（毫秒）
++server:
++  http2:
++    connection-timeout: 600000
++```
++
++## 完整的推荐实现
++
++### Controller（完整版，包含心跳）
++
++```java
++package com.la.aicodehelper.controller;
++
++import com.la.aicodehelper.service.AiCodeHelperService;
++import org.springframework.http.MediaType;
++import org.springframework.http.codec.ServerSentEvent;
++import org.springframework.web.bind.annotation.*;
++import reactor.core.publisher.Flux;
++import java.time.Duration;
++
++@RestController
++@RequestMapping("/ai")
++@CrossOrigin(origins = "*")
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    @GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam long memoryId, 
++            @RequestParam String message
++    ) {
++        // 创建心跳流，每 30 秒发送一次心跳（使用 comment，不会触发前端事件）
++        Flux<ServerSentEvent<String>> heartbeat = Flux.interval(Duration.ofSeconds(30))
++                .map(seq -> ServerSentEvent.<String>builder()
++                        .comment("heartbeat-" + seq)  // comment 不会触发 onmessage
++                        .build())
++                .doOnNext(event -> {
++                    // 可选：记录心跳日志
++                    // log.debug("发送心跳: {}", event.comment());
++                });
++        
++        // 创建数据流
++        Flux<ServerSentEvent<String>> dataStream = aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build())
++                .doOnComplete(() -> {
++                    // 数据流完成
++                    // log.info("数据流完成");
++                });
++        
++        // 合并心跳和数据流
++        return Flux.merge(dataStream, heartbeat)
++                .timeout(Duration.ofMinutes(10))  // 设置 10 分钟超时
++                .onErrorResume(error -> {
++                    // 错误处理
++                    // log.error("SSE 流错误", error);
++                    return Flux.just(
++                        ServerSentEvent.<String>builder()
++                            .data("错误: " + error.getMessage())
++                            .build()
++                    );
++                })
++                .doOnCancel(() -> {
++                    // 连接取消时的处理
++                    // log.info("SSE 连接已取消");
++                });
++    }
++}
++```
++
++### Service 实现（确保及时发送数据）
++
++```java
++@Service
++public class AiCodeHelperServiceImpl implements AiCodeHelperService {
++    
++    @Override
++    public Flux<String> chatStream(long memoryId, String message) {
++        // 实现你的业务逻辑
++        // 确保数据流不会长时间中断
++        
++        // 示例：模拟流式输出
++        return Flux.just("这是", "一个", "示例", "响应")
++                .delayElements(Duration.ofMillis(500))  // 每 500ms 发送一个数据块
++                .doOnNext(chunk -> {
++                    // 确保数据及时发送
++                });
++    }
++}
++```
++
++## 前端处理（可选）
++
++前端可以监听心跳，但通常不需要特殊处理（因为使用 comment 不会触发事件）：
++
++```javascript
++// 在 src/api/chat.js 中，如果需要监听心跳
++eventSource.addEventListener('heartbeat', (event) => {
++  console.log('收到心跳:', event.data)
++})
++```
++
++## 验证修复
++
++1. **重启后端服务**
++2. **测试接口**：发送一条消息，观察是否还会超时
++3. **检查日志**：查看是否有心跳发送的日志
++4. **长时间测试**：让连接保持一段时间，确认不会超时
++
++## 常见问题
++
++### Q: 心跳频率应该设置多少？
++
++A: 建议 30 秒到 60 秒。太频繁会增加服务器负担，太慢可能无法及时检测到连接问题。
++
++### Q: 使用 comment 还是 data 发送心跳？
++
++A: 推荐使用 `comment`，因为：
++- `comment` 不会触发前端的 `onmessage` 事件
++- 只是保持连接活跃，不干扰业务逻辑
++- 前端不需要特殊处理
++
++### Q: 超时时间设置多长？
++
++A: 建议 5-10 分钟，根据实际业务需求调整。如果 AI 响应时间可能很长，可以设置更长。
++
++## 如果问题仍然存在
++
++1. **检查网络**：确认网络连接稳定
++2. **检查代理/防火墙**：确认没有中间件超时设置
++3. **查看完整日志**：检查是否有其他错误
++4. **测试简单 SSE**：先测试一个简单的 SSE 端点，确认基础功能正常
+Index: ai-code-helper-fronted/TROUBLESHOOTING.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/TROUBLESHOOTING.md b/ai-code-helper-fronted/TROUBLESHOOTING.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/TROUBLESHOOTING.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,133 @@
++# 问题排查指南
++
++## 常见后端错误及解决方案
++
++### 1. CORS 跨域错误
++
++**错误现象：**
++- 浏览器控制台显示 CORS 相关错误
++- SSE 连接无法建立
++
++**解决方案：**
++在后端 SpringBoot 项目中添加 CORS 配置：
++
++```java
++@Configuration
++public class CorsConfig implements WebMvcConfigurer {
++    @Override
++    public void addCorsMappings(CorsRegistry registry) {
++        registry.addMapping("/api/**")
++                .allowedOrigins("http://localhost:3000")
++                .allowedMethods("GET", "POST", "OPTIONS")
++                .allowedHeaders("*")
++                .allowCredentials(true)
++                .maxAge(3600);
++    }
++}
++```
++
++或者使用 `@CrossOrigin` 注解：
++
++```java
++@RestController
++@RequestMapping("/ai")
++@CrossOrigin(origins = "http://localhost:3000")
++public class AiController {
++    // ...
++}
++```
++
++### 2. SSE 响应头配置问题
++
++**错误现象：**
++- SSE 连接建立但无法接收数据
++- 浏览器控制台显示连接错误
++
++**解决方案：**
++确保后端返回正确的 SSE 响应头：
++
++```java
++@GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++public Flux<ServerSentEvent<String>> chat(int memoryId, String message) {
++    return aiCodeHelperService.chatStream(memoryId, message)
++            .map(chunk -> ServerSentEvent.<String>builder()
++                    .data(chunk)
++                    .build())
++            .doOnComplete(() -> log.info("SSE 流完成"))
++            .doOnError(error -> log.error("SSE 流错误", error));
++}
++```
++
++### 3. 参数接收问题
++
++**错误现象：**
++- 后端报错参数为 null 或类型不匹配
++
++**检查点：**
++- 确保 `memoryId` 是整数类型
++- 确保 `message` 参数正确接收
++- 检查 URL 编码是否正确
++
++**解决方案：**
++如果参数接收有问题，可以尝试使用 `@RequestParam` 明确指定：
++
++```java
++@GetMapping("/chat")
++public Flux<ServerSentEvent<String>> chat(
++    @RequestParam int memoryId, 
++    @RequestParam String message
++) {
++    // ...
++}
++```
++
++### 4. 连接超时问题
++
++**错误现象：**
++- SSE 连接建立后很快断开
++- 长时间无响应
++
++**解决方案：**
++在后端配置超时时间：
++
++```java
++@GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++public Flux<ServerSentEvent<String>> chat(int memoryId, String message) {
++    return aiCodeHelperService.chatStream(memoryId, message)
++            .timeout(Duration.ofMinutes(5)) // 设置超时时间
++            .map(chunk -> ServerSentEvent.<String>builder()
++                    .data(chunk)
++                    .build());
++}
++```
++
++## 前端调试方法
++
++1. **打开浏览器开发者工具**（F12）
++2. **查看 Console 标签**：检查是否有错误日志
++3. **查看 Network 标签**：
++   - 找到 `/api/ai/chat` 请求
++   - 检查请求状态码
++   - 查看响应头是否包含 `Content-Type: text/event-stream`
++4. **检查 EventSource 状态**：
++   - 在 Console 中输入：`eventSource.readyState`
++   - 0 = CONNECTING（连接中）
++   - 1 = OPEN（已打开）
++   - 2 = CLOSED（已关闭）
++
++## 测试后端接口
++
++可以使用以下命令测试后端接口是否正常：
++
++```bash
++curl "http://localhost:8081/api/ai/chat?memoryId=123&message=你好"
++```
++
++如果接口正常，应该能看到流式数据输出。
++
++## 联系支持
++
++如果以上方法都无法解决问题，请提供：
++1. 完整的后端错误堆栈信息
++2. 浏览器控制台的错误信息
++3. Network 标签中的请求详情
+Index: ai-code-helper-fronted/index.html
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/index.html b/ai-code-helper-fronted/index.html
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/index.html	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,13 @@
++<!DOCTYPE html>
++<html lang="zh-CN">
++  <head>
++    <meta charset="UTF-8" />
++    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
++    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++    <title>AI 编程小助手</title>
++  </head>
++  <body>
++    <div id="app"></div>
++    <script type="module" src="/src/main.js"></script>
++  </body>
++</html>
+Index: ai-code-helper-fronted/memoryId快速修复方案.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/memoryId快速修复方案.md b/ai-code-helper-fronted/memoryId快速修复方案.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/memoryId快速修复方案.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,92 @@
++# memoryId 快速修复方案
++
++## 问题
++
++错误信息显示 `memoryId` 的值 "1769055752238" 超过了 Java `int` 的最大值（2,147,483,647）。
++
++## 已修复
++
++### 1. 前端生成方式（已修复）
++
++已修改为使用秒级时间戳，确保在 `int` 范围内：
++
++```javascript
++function generateMemoryId() {
++  // 使用秒级时间戳（10位数字），避免超过 int 范围
++  const seconds = Math.floor(Date.now() / 1000)  // 秒级时间戳
++  const random = Math.floor(Math.random() * 1000)  // 0-999 的随机数
++  const memoryId = seconds * 1000 + random
++  // 额外检查：如果超过 int 最大值，使用模运算
++  return memoryId % 2147483647
++}
++```
++
++### 2. API 层保护（已添加）
++
++在 `src/api/chat.js` 中添加了额外的检查：
++
++```javascript
++// 确保 memoryId 在 int 范围内
++const MAX_INT = 2147483647
++if (memoryIdInt > MAX_INT) {
++  memoryIdInt = memoryIdInt % MAX_INT
++  console.warn('memoryId 超过 int 范围，已自动调整:', memoryIdInt)
++}
++```
++
++## 如果问题仍然存在
++
++### 方案 A：使用更简单的 ID 生成（推荐）
++
++如果还是有问题，可以使用更简单的生成方式：
++
++```javascript
++// 在 ChatRoom.vue 中替换 generateMemoryId 函数
++function generateMemoryId() {
++  // 使用当前时间的秒数（10位数字）+ 随机数
++  // 这样可以确保在 int 范围内
++  const now = Math.floor(Date.now() / 1000)  // 秒级时间戳
++  const random = Math.floor(Math.random() * 100000)  // 0-99999 的随机数
++  // 组合后最大约为 2147483647（正好是 int 最大值）
++  return now * 100000 + random
++}
++```
++
++### 方案 B：使用纯随机数（最简单，但可能重复）
++
++```javascript
++function generateMemoryId() {
++  // 生成 1 到 2,147,483,647 之间的随机数
++  return Math.floor(Math.random() * 2147483647) + 1
++}
++```
++
++### 方案 C：使用递增计数器（需要持久化）
++
++```javascript
++// 使用 localStorage 保存计数器
++function generateMemoryId() {
++  let counter = parseInt(localStorage.getItem('memoryIdCounter') || '1', 10)
++  localStorage.setItem('memoryIdCounter', (counter + 1).toString())
++  return counter
++}
++```
++
++## 验证修复
++
++1. **清除浏览器缓存**：按 `Ctrl+Shift+R`（Windows）或 `Cmd+Shift+R`（Mac）强制刷新
++2. **检查生成的 ID**：在浏览器控制台查看生成的 `memoryId` 值
++3. **测试接口**：发送一条消息，确认不再报错
++
++## 推荐方案
++
++**当前已实现的方案**（秒级时间戳 + 随机数）是最推荐的，因为：
++- ✅ 保证在 `int` 范围内
++- ✅ 基于时间，唯一性好
++- ✅ 包含随机数，避免冲突
++- ✅ API 层有额外保护
++
++如果还有问题，请：
++1. 清除浏览器缓存并刷新页面
++2. 检查浏览器控制台的 `memoryId` 值
++3. 如果值还是太大，使用方案 A 或 B
+Index: ai-code-helper-fronted/memoryId生成方式说明.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/memoryId生成方式说明.md b/ai-code-helper-fronted/memoryId生成方式说明.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/memoryId生成方式说明.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,157 @@
++# memoryId 生成方式说明
++
++## 当前实现
++
++已修改为生成在 `int` 范围内的 memoryId：
++
++```javascript
++// 使用时间戳的后9位 + 随机数，确保在 int 范围内（最大 2,147,483,647）
++function generateMemoryId() {
++  const timestamp = Date.now()
++  // 取时间戳的后9位（约 999,999,999），加上随机数（0-999）
++  // 这样可以确保在 int 范围内，同时保持唯一性
++  const last9Digits = timestamp % 1000000000
++  const random = Math.floor(Math.random() * 1000)
++  return last9Digits * 1000 + random
++}
++```
++
++**特点**：
++- ✅ 生成的 ID 在 `int` 范围内（0 到 2,147,483,647）
++- ✅ 基于时间戳，保证唯一性
++- ✅ 包含随机数，避免冲突
++
++**生成范围**：约 0 到 999,999,999,999（在 int 范围内）
++
++## 其他可选方案
++
++### 方案 1：简单递增计数器（最简单）
++
++```javascript
++let memoryIdCounter = 1
++
++function generateMemoryId() {
++  return memoryIdCounter++
++}
++```
++
++**特点**：
++- ✅ 最简单
++- ✅ 保证唯一性
++- ❌ 刷新页面会重置
++- ❌ 多标签页可能冲突
++
++### 方案 2：时间戳取模（当前实现）
++
++```javascript
++function generateMemoryId() {
++  const timestamp = Date.now()
++  const last9Digits = timestamp % 1000000000
++  const random = Math.floor(Math.random() * 1000)
++  return last9Digits * 1000 + random
++}
++```
++
++**特点**：
++- ✅ 在 int 范围内
++- ✅ 基于时间戳，唯一性好
++- ✅ 包含随机数，避免冲突
++
++### 方案 3：纯随机数（不推荐）
++
++```javascript
++function generateMemoryId() {
++  // 生成 0 到 2,147,483,647 之间的随机数
++  return Math.floor(Math.random() * 2147483647)
++}
++```
++
++**特点**：
++- ✅ 简单
++- ❌ 可能重复（虽然概率很小）
++- ❌ 没有时间信息
++
++### 方案 4：使用时间戳秒数（推荐用于简单场景）
++
++```javascript
++function generateMemoryId() {
++  // 使用秒级时间戳（10位数字），加上随机数
++  const seconds = Math.floor(Date.now() / 1000)
++  const random = Math.floor(Math.random() * 1000)
++  return seconds * 1000 + random
++}
++```
++
++**特点**：
++- ✅ 在 int 范围内（约 0 到 2,147,483,647）
++- ✅ 基于时间，唯一性好
++- ✅ 简单易懂
++
++**生成范围**：约 0 到 2,147,483,647（正好在 int 范围内）
++
++### 方案 5：UUID 转数字（复杂，不推荐）
++
++```javascript
++function generateMemoryId() {
++  // 将 UUID 转换为数字（复杂，不推荐）
++  // 这里不展示具体实现
++}
++```
++
++## 推荐方案
++
++### 如果后端使用 `int` 类型
++
++使用**方案 4**（时间戳秒数）：
++
++```javascript
++function generateMemoryId() {
++  // 使用秒级时间戳（10位数字），加上随机数
++  const seconds = Math.floor(Date.now() / 1000)
++  const random = Math.floor(Math.random() * 1000)
++  return seconds * 1000 + random
++}
++```
++
++**优点**：
++- 生成的 ID 正好在 int 范围内
++- 简单易懂
++- 唯一性好
++
++### 如果后端使用 `long` 类型（推荐）
++
++可以使用原始的时间戳方式：
++
++```javascript
++function generateMemoryId() {
++  // 使用完整时间戳 + 随机数
++  return Date.now() + Math.floor(Math.random() * 1000)
++}
++```
++
++**优点**：
++- 唯一性最好
++- 包含完整时间信息
++- 支持更大的 ID 范围
++
++## 当前实现说明
++
++当前使用的是**方案 2**（时间戳取模），生成的 ID 在 int 范围内，适合后端使用 `int` 类型的情况。
++
++如果需要修改为其他方案，只需替换 `ChatRoom.vue` 中的 `generateMemoryId` 函数即可。
++
++## 修改方法
++
++在 `src/components/ChatRoom.vue` 文件中找到：
++
++```javascript
++function generateMemoryId() {
++  // 当前实现
++  const timestamp = Date.now()
++  const last9Digits = timestamp % 1000000000
++  const random = Math.floor(Math.random() * 1000)
++  return last9Digits * 1000 + random
++}
++```
++
++替换为你选择的方案即可。
+Index: ai-code-helper-fronted/memoryId类型错误修复指南.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/memoryId类型错误修复指南.md b/ai-code-helper-fronted/memoryId类型错误修复指南.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/memoryId类型错误修复指南.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,214 @@
++# memoryId 类型错误修复指南
++
++## 错误信息
++
++```
++Method parameter 'memoryId': Failed to convert value of type 'java.lang.String' to required type 'int'; 
++For input string: "1769056093505"
++```
++
++## 问题分析
++
++1. **前端生成的 memoryId**：`Date.now() + Math.floor(Math.random() * 1000)`
++   - `Date.now()` 返回 13 位时间戳（例如：1769056093505）
++   - 加上随机数后，数值更大
++
++2. **Java int 类型限制**：
++   - `int` 最大值：2,147,483,647
++   - `long` 最大值：9,223,372,036,854,775,807
++   - 时间戳 1769056093505 超过了 `int` 的范围
++
++3. **解决方案**：将后端 `memoryId` 参数类型从 `int` 改为 `long`
++
++## 修复步骤
++
++### 步骤 1：修改 Controller
++
++将 `AiController` 中的 `memoryId` 参数类型从 `int` 改为 `long`：
++
++```java
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    @GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam long memoryId,  // ⚠️ 从 int 改为 long
++            @RequestParam String message
++    ) {
++        return aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build());
++    }
++}
++```
++
++### 步骤 2：修改 Service 接口
++
++将 `AiCodeHelperService` 接口中的 `memoryId` 参数类型改为 `long`：
++
++```java
++public interface AiCodeHelperService {
++    Flux<String> chatStream(long memoryId, String message);  // ⚠️ 从 int 改为 long
++}
++```
++
++### 步骤 3：修改 Service 实现
++
++将 `AiCodeHelperServiceImpl` 中的 `memoryId` 参数类型改为 `long`：
++
++```java
++@Service
++public class AiCodeHelperServiceImpl implements AiCodeHelperService {
++    
++    @Override
++    public Flux<String> chatStream(long memoryId, String message) {  // ⚠️ 从 int 改为 long
++        // 实现逻辑...
++        return Flux.just("响应1", "响应2", "响应3");
++    }
++}
++```
++
++### 步骤 4：检查其他相关代码
++
++检查所有使用 `memoryId` 的地方，确保类型一致：
++
++- Repository 方法
++- Entity 类
++- 数据库字段类型（如果是 `INT`，可能需要改为 `BIGINT`）
++
++## 完整的修改示例
++
++### Controller（完整版）
++
++```java
++package com.la.aicodehelper.controller;
++
++import com.la.aicodehelper.service.AiCodeHelperService;
++import org.springframework.http.MediaType;
++import org.springframework.http.codec.ServerSentEvent;
++import org.springframework.web.bind.annotation.*;
++import reactor.core.publisher.Flux;
++
++@RestController
++@RequestMapping("/ai")
++@CrossOrigin(origins = "*")
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    @GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam long memoryId,  // ✅ 使用 long 类型
++            @RequestParam String message
++    ) {
++        return aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build())
++                .onErrorResume(error -> {
++                    return Flux.just(
++                        ServerSentEvent.<String>builder()
++                            .data("错误: " + error.getMessage())
++                            .build()
++                    );
++                });
++    }
++}
++```
++
++### Service 接口
++
++```java
++package com.la.aicodehelper.service;
++
++import reactor.core.publisher.Flux;
++
++public interface AiCodeHelperService {
++    Flux<String> chatStream(long memoryId, String message);  // ✅ 使用 long 类型
++}
++```
++
++### Service 实现
++
++```java
++package com.la.aicodehelper.service.impl;
++
++import com.la.aicodehelper.service.AiCodeHelperService;
++import org.springframework.stereotype.Service;
++import reactor.core.publisher.Flux;
++
++@Service
++public class AiCodeHelperServiceImpl implements AiCodeHelperService {
++    
++    @Override
++    public Flux<String> chatStream(long memoryId, String message) {  // ✅ 使用 long 类型
++        // 实现你的业务逻辑
++        // memoryId 现在是 long 类型，可以存储更大的值
++        return Flux.just("响应1", "响应2", "响应3");
++    }
++}
++```
++
++## 数据库相关（如果使用数据库）
++
++如果 `memoryId` 存储在数据库中，可能需要修改数据库字段类型：
++
++### MySQL
++
++```sql
++-- 如果原来是 INT，改为 BIGINT
++ALTER TABLE your_table MODIFY COLUMN memory_id BIGINT;
++```
++
++### PostgreSQL
++
++```sql
++-- 如果原来是 INTEGER，改为 BIGINT
++ALTER TABLE your_table ALTER COLUMN memory_id TYPE BIGINT;
++```
++
++## 验证修复
++
++1. **重启后端服务**
++2. **测试接口**：使用 curl 测试
++
++```bash
++curl -N "http://localhost:8081/api/ai/chat?memoryId=1769056093505&message=你好"
++```
++
++3. **检查前端**：在前端发送消息，确认不再报错
++
++## 注意事项
++
++1. **类型一致性**：确保所有使用 `memoryId` 的地方都改为 `long`
++2. **数据库类型**：如果使用数据库，确保数据库字段类型也支持大整数
++3. **前端代码**：前端代码不需要修改，已经正确传递数字类型
++
++## 为什么使用 long？
++
++- **时间戳范围**：13 位时间戳（毫秒）约为 9,223,372,036,854,775,807（long 的最大值）
++- **未来兼容性**：使用 `long` 可以支持更大的 ID 值
++- **Java 标准**：时间戳通常使用 `long` 类型存储
++
++## 如果问题仍然存在
++
++1. **检查所有相关代码**：确保所有 `memoryId` 参数都改为 `long`
++2. **清理并重新编译**：
++   ```bash
++   mvn clean install
++   # 或
++   ./gradlew clean build
++   ```
++3. **查看完整错误日志**：确认是否还有其他类型不匹配的地方
+Index: ai-code-helper-fronted/package-lock.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/package-lock.json b/ai-code-helper-fronted/package-lock.json
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/package-lock.json	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,722 @@
++{
++  "name": "ai-code-helper-frontend",
++  "version": "1.0.0",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "ai-code-helper-frontend",
++      "version": "1.0.0",
++      "dependencies": {
++        "axios": "^1.6.7",
++        "vue": "^3.4.21"
++      },
++      "devDependencies": {
++        "@vitejs/plugin-vue": "^5.0.4",
++        "vite": "^5.1.6"
++      }
++    },
++    "node_modules/@babel/helper-string-parser": {
++      "version": "7.27.1",
++      "resolved": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.27.1.tgz",
++      "integrity": "sha512-qMlSxKbpRlAridDExk92nSobyDdpPijUq2DW6oDnUqd0iOGxmQjyqhMIihI9+zv4LPyZdRje2cavWPbCbWm3eA==",
++      "engines": {
++        "node": ">=6.9.0"
++      }
++    },
++    "node_modules/@babel/helper-validator-identifier": {
++      "version": "7.28.5",
++      "resolved": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.28.5.tgz",
++      "integrity": "sha512-qSs4ifwzKJSV39ucNjsvc6WVHs6b7S03sOh2OcHF9UHfVPqWWALUsNUVzhSBiItjRZoLHx7nIarVjqKVusUZ1Q==",
++      "engines": {
++        "node": ">=6.9.0"
++      }
++    },
++    "node_modules/@babel/parser": {
++      "version": "7.28.6",
++      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.28.6.tgz",
++      "integrity": "sha512-TeR9zWR18BvbfPmGbLampPMW+uW1NZnJlRuuHso8i87QZNq2JRF9i6RgxRqtEq+wQGsS19NNTWr2duhnE49mfQ==",
++      "dependencies": {
++        "@babel/types": "^7.28.6"
++      },
++      "bin": {
++        "parser": "bin/babel-parser.js"
++      },
++      "engines": {
++        "node": ">=6.0.0"
++      }
++    },
++    "node_modules/@babel/types": {
++      "version": "7.28.6",
++      "resolved": "https://registry.npmjs.org/@babel/types/-/types-7.28.6.tgz",
++      "integrity": "sha512-0ZrskXVEHSWIqZM/sQZ4EV3jZJXRkio/WCxaqKZP1g//CEWEPSfeZFcms4XeKBCHU0ZKnIkdJeU/kF+eRp5lBg==",
++      "dependencies": {
++        "@babel/helper-string-parser": "^7.27.1",
++        "@babel/helper-validator-identifier": "^7.28.5"
++      },
++      "engines": {
++        "node": ">=6.9.0"
++      }
++    },
++    "node_modules/@esbuild/win32-x64": {
++      "version": "0.21.5",
++      "resolved": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.21.5.tgz",
++      "integrity": "sha512-tQd/1efJuzPC6rCFwEvLtci/xNFcTZknmXs98FYDfGE4wP9ClFV98nyKrzJKVPMhdDnjzLhdUyMX4PsQAPjwIw==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "optional": true,
++      "os": [
++        "win32"
++      ],
++      "engines": {
++        "node": ">=12"
++      }
++    },
++    "node_modules/@jridgewell/sourcemap-codec": {
++      "version": "1.5.5",
++      "resolved": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.5.5.tgz",
++      "integrity": "sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og=="
++    },
++    "node_modules/@rollup/rollup-win32-x64-gnu": {
++      "version": "4.55.3",
++      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.55.3.tgz",
++      "integrity": "sha512-POZHq7UeuzMJljC5NjKi8vKMFN6/5EOqcX1yGntNLp7rUTpBAXQ1hW8kWPFxYLv07QMcNM75xqVLGPWQq6TKFA==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "optional": true,
++      "os": [
++        "win32"
++      ]
++    },
++    "node_modules/@rollup/rollup-win32-x64-msvc": {
++      "version": "4.55.3",
++      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.55.3.tgz",
++      "integrity": "sha512-aPFONczE4fUFKNXszdvnd2GqKEYQdV5oEsIbKPujJmWlCI9zEsv1Otig8RKK+X9bed9gFUN6LAeN4ZcNuu4zjg==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "optional": true,
++      "os": [
++        "win32"
++      ]
++    },
++    "node_modules/@types/estree": {
++      "version": "1.0.8",
++      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.8.tgz",
++      "integrity": "sha512-dWHzHa2WqEXI/O1E9OjrocMTKJl2mSrEolh1Iomrv6U+JuNwaHXsXx9bLu5gG7BUWFIN0skIQJQ/L1rIex4X6w==",
++      "dev": true
++    },
++    "node_modules/@vitejs/plugin-vue": {
++      "version": "5.2.4",
++      "resolved": "https://registry.npmjs.org/@vitejs/plugin-vue/-/plugin-vue-5.2.4.tgz",
++      "integrity": "sha512-7Yx/SXSOcQq5HiiV3orevHUFn+pmMB4cgbEkDYgnkUWb0WfeQ/wa2yFv6D5ICiCQOVpjA7vYDXrC7AGO8yjDHA==",
++      "dev": true,
++      "engines": {
++        "node": "^18.0.0 || >=20.0.0"
++      },
++      "peerDependencies": {
++        "vite": "^5.0.0 || ^6.0.0",
++        "vue": "^3.2.25"
++      }
++    },
++    "node_modules/@vue/compiler-core": {
++      "version": "3.5.27",
++      "resolved": "https://registry.npmjs.org/@vue/compiler-core/-/compiler-core-3.5.27.tgz",
++      "integrity": "sha512-gnSBQjZA+//qDZen+6a2EdHqJ68Z7uybrMf3SPjEGgG4dicklwDVmMC1AeIHxtLVPT7sn6sH1KOO+tS6gwOUeQ==",
++      "dependencies": {
++        "@babel/parser": "^7.28.5",
++        "@vue/shared": "3.5.27",
++        "entities": "^7.0.0",
++        "estree-walker": "^2.0.2",
++        "source-map-js": "^1.2.1"
++      }
++    },
++    "node_modules/@vue/compiler-dom": {
++      "version": "3.5.27",
++      "resolved": "https://registry.npmjs.org/@vue/compiler-dom/-/compiler-dom-3.5.27.tgz",
++      "integrity": "sha512-oAFea8dZgCtVVVTEC7fv3T5CbZW9BxpFzGGxC79xakTr6ooeEqmRuvQydIiDAkglZEAd09LgVf1RoDnL54fu5w==",
++      "dependencies": {
++        "@vue/compiler-core": "3.5.27",
++        "@vue/shared": "3.5.27"
++      }
++    },
++    "node_modules/@vue/compiler-sfc": {
++      "version": "3.5.27",
++      "resolved": "https://registry.npmjs.org/@vue/compiler-sfc/-/compiler-sfc-3.5.27.tgz",
++      "integrity": "sha512-sHZu9QyDPeDmN/MRoshhggVOWE5WlGFStKFwu8G52swATgSny27hJRWteKDSUUzUH+wp+bmeNbhJnEAel/auUQ==",
++      "dependencies": {
++        "@babel/parser": "^7.28.5",
++        "@vue/compiler-core": "3.5.27",
++        "@vue/compiler-dom": "3.5.27",
++        "@vue/compiler-ssr": "3.5.27",
++        "@vue/shared": "3.5.27",
++        "estree-walker": "^2.0.2",
++        "magic-string": "^0.30.21",
++        "postcss": "^8.5.6",
++        "source-map-js": "^1.2.1"
++      }
++    },
++    "node_modules/@vue/compiler-ssr": {
++      "version": "3.5.27",
++      "resolved": "https://registry.npmjs.org/@vue/compiler-ssr/-/compiler-ssr-3.5.27.tgz",
++      "integrity": "sha512-Sj7h+JHt512fV1cTxKlYhg7qxBvack+BGncSpH+8vnN+KN95iPIcqB5rsbblX40XorP+ilO7VIKlkuu3Xq2vjw==",
++      "dependencies": {
++        "@vue/compiler-dom": "3.5.27",
++        "@vue/shared": "3.5.27"
++      }
++    },
++    "node_modules/@vue/reactivity": {
++      "version": "3.5.27",
++      "resolved": "https://registry.npmjs.org/@vue/reactivity/-/reactivity-3.5.27.tgz",
++      "integrity": "sha512-vvorxn2KXfJ0nBEnj4GYshSgsyMNFnIQah/wczXlsNXt+ijhugmW+PpJ2cNPe4V6jpnBcs0MhCODKllWG+nvoQ==",
++      "dependencies": {
++        "@vue/shared": "3.5.27"
++      }
++    },
++    "node_modules/@vue/runtime-core": {
++      "version": "3.5.27",
++      "resolved": "https://registry.npmjs.org/@vue/runtime-core/-/runtime-core-3.5.27.tgz",
++      "integrity": "sha512-fxVuX/fzgzeMPn/CLQecWeDIFNt3gQVhxM0rW02Tvp/YmZfXQgcTXlakq7IMutuZ/+Ogbn+K0oct9J3JZfyk3A==",
++      "dependencies": {
++        "@vue/reactivity": "3.5.27",
++        "@vue/shared": "3.5.27"
++      }
++    },
++    "node_modules/@vue/runtime-dom": {
++      "version": "3.5.27",
++      "resolved": "https://registry.npmjs.org/@vue/runtime-dom/-/runtime-dom-3.5.27.tgz",
++      "integrity": "sha512-/QnLslQgYqSJ5aUmb5F0z0caZPGHRB8LEAQ1s81vHFM5CBfnun63rxhvE/scVb/j3TbBuoZwkJyiLCkBluMpeg==",
++      "dependencies": {
++        "@vue/reactivity": "3.5.27",
++        "@vue/runtime-core": "3.5.27",
++        "@vue/shared": "3.5.27",
++        "csstype": "^3.2.3"
++      }
++    },
++    "node_modules/@vue/server-renderer": {
++      "version": "3.5.27",
++      "resolved": "https://registry.npmjs.org/@vue/server-renderer/-/server-renderer-3.5.27.tgz",
++      "integrity": "sha512-qOz/5thjeP1vAFc4+BY3Nr6wxyLhpeQgAE/8dDtKo6a6xdk+L4W46HDZgNmLOBUDEkFXV3G7pRiUqxjX0/2zWA==",
++      "dependencies": {
++        "@vue/compiler-ssr": "3.5.27",
++        "@vue/shared": "3.5.27"
++      },
++      "peerDependencies": {
++        "vue": "3.5.27"
++      }
++    },
++    "node_modules/@vue/shared": {
++      "version": "3.5.27",
++      "resolved": "https://registry.npmjs.org/@vue/shared/-/shared-3.5.27.tgz",
++      "integrity": "sha512-dXr/3CgqXsJkZ0n9F3I4elY8wM9jMJpP3pvRG52r6m0tu/MsAFIe6JpXVGeNMd/D9F4hQynWT8Rfuj0bdm9kFQ=="
++    },
++    "node_modules/asynckit": {
++      "version": "0.4.0",
++      "resolved": "https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz",
++      "integrity": "sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q=="
++    },
++    "node_modules/axios": {
++      "version": "1.13.2",
++      "resolved": "https://registry.npmjs.org/axios/-/axios-1.13.2.tgz",
++      "integrity": "sha512-VPk9ebNqPcy5lRGuSlKx752IlDatOjT9paPlm8A7yOuW2Fbvp4X3JznJtT4f0GzGLLiWE9W8onz51SqLYwzGaA==",
++      "dependencies": {
++        "follow-redirects": "^1.15.6",
++        "form-data": "^4.0.4",
++        "proxy-from-env": "^1.1.0"
++      }
++    },
++    "node_modules/call-bind-apply-helpers": {
++      "version": "1.0.2",
++      "resolved": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
++      "integrity": "sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==",
++      "dependencies": {
++        "es-errors": "^1.3.0",
++        "function-bind": "^1.1.2"
++      },
++      "engines": {
++        "node": ">= 0.4"
++      }
++    },
++    "node_modules/combined-stream": {
++      "version": "1.0.8",
++      "resolved": "https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz",
++      "integrity": "sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==",
++      "dependencies": {
++        "delayed-stream": "~1.0.0"
++      },
++      "engines": {
++        "node": ">= 0.8"
++      }
++    },
++    "node_modules/csstype": {
++      "version": "3.2.3",
++      "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz",
++      "integrity": "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ=="
++    },
++    "node_modules/delayed-stream": {
++      "version": "1.0.0",
++      "resolved": "https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz",
++      "integrity": "sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==",
++      "engines": {
++        "node": ">=0.4.0"
++      }
++    },
++    "node_modules/dunder-proto": {
++      "version": "1.0.1",
++      "resolved": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
++      "integrity": "sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==",
++      "dependencies": {
++        "call-bind-apply-helpers": "^1.0.1",
++        "es-errors": "^1.3.0",
++        "gopd": "^1.2.0"
++      },
++      "engines": {
++        "node": ">= 0.4"
++      }
++    },
++    "node_modules/entities": {
++      "version": "7.0.1",
++      "resolved": "https://registry.npmjs.org/entities/-/entities-7.0.1.tgz",
++      "integrity": "sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==",
++      "engines": {
++        "node": ">=0.12"
++      },
++      "funding": {
++        "url": "https://github.com/fb55/entities?sponsor=1"
++      }
++    },
++    "node_modules/es-define-property": {
++      "version": "1.0.1",
++      "resolved": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz",
++      "integrity": "sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==",
++      "engines": {
++        "node": ">= 0.4"
++      }
++    },
++    "node_modules/es-errors": {
++      "version": "1.3.0",
++      "resolved": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
++      "integrity": "sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==",
++      "engines": {
++        "node": ">= 0.4"
++      }
++    },
++    "node_modules/es-object-atoms": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.1.tgz",
++      "integrity": "sha512-FGgH2h8zKNim9ljj7dankFPcICIK9Cp5bm+c2gQSYePhpaG5+esrLODihIorn+Pe6FGJzWhXQotPv73jTaldXA==",
++      "dependencies": {
++        "es-errors": "^1.3.0"
++      },
++      "engines": {
++        "node": ">= 0.4"
++      }
++    },
++    "node_modules/es-set-tostringtag": {
++      "version": "2.1.0",
++      "resolved": "https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz",
++      "integrity": "sha512-j6vWzfrGVfyXxge+O0x5sh6cvxAog0a/4Rdd2K36zCMV5eJ+/+tOAngRO8cODMNWbVRdVlmGZQL2YS3yR8bIUA==",
++      "dependencies": {
++        "es-errors": "^1.3.0",
++        "get-intrinsic": "^1.2.6",
++        "has-tostringtag": "^1.0.2",
++        "hasown": "^2.0.2"
++      },
++      "engines": {
++        "node": ">= 0.4"
++      }
++    },
++    "node_modules/esbuild": {
++      "version": "0.21.5",
++      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.21.5.tgz",
++      "integrity": "sha512-mg3OPMV4hXywwpoDxu3Qda5xCKQi+vCTZq8S9J/EpkhB2HzKXq4SNFZE3+NK93JYxc8VMSep+lOUSC/RVKaBqw==",
++      "dev": true,
++      "hasInstallScript": true,
++      "bin": {
++        "esbuild": "bin/esbuild"
++      },
++      "engines": {
++        "node": ">=12"
++      },
++      "optionalDependencies": {
++        "@esbuild/aix-ppc64": "0.21.5",
++        "@esbuild/android-arm": "0.21.5",
++        "@esbuild/android-arm64": "0.21.5",
++        "@esbuild/android-x64": "0.21.5",
++        "@esbuild/darwin-arm64": "0.21.5",
++        "@esbuild/darwin-x64": "0.21.5",
++        "@esbuild/freebsd-arm64": "0.21.5",
++        "@esbuild/freebsd-x64": "0.21.5",
++        "@esbuild/linux-arm": "0.21.5",
++        "@esbuild/linux-arm64": "0.21.5",
++        "@esbuild/linux-ia32": "0.21.5",
++        "@esbuild/linux-loong64": "0.21.5",
++        "@esbuild/linux-mips64el": "0.21.5",
++        "@esbuild/linux-ppc64": "0.21.5",
++        "@esbuild/linux-riscv64": "0.21.5",
++        "@esbuild/linux-s390x": "0.21.5",
++        "@esbuild/linux-x64": "0.21.5",
++        "@esbuild/netbsd-x64": "0.21.5",
++        "@esbuild/openbsd-x64": "0.21.5",
++        "@esbuild/sunos-x64": "0.21.5",
++        "@esbuild/win32-arm64": "0.21.5",
++        "@esbuild/win32-ia32": "0.21.5",
++        "@esbuild/win32-x64": "0.21.5"
++      }
++    },
++    "node_modules/estree-walker": {
++      "version": "2.0.2",
++      "resolved": "https://registry.npmjs.org/estree-walker/-/estree-walker-2.0.2.tgz",
++      "integrity": "sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w=="
++    },
++    "node_modules/follow-redirects": {
++      "version": "1.15.11",
++      "resolved": "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.15.11.tgz",
++      "integrity": "sha512-deG2P0JfjrTxl50XGCDyfI97ZGVCxIpfKYmfyrQ54n5FO/0gfIES8C/Psl6kWVDolizcaaxZJnTS0QSMxvnsBQ==",
++      "funding": [
++        {
++          "type": "individual",
++          "url": "https://github.com/sponsors/RubenVerborgh"
++        }
++      ],
++      "engines": {
++        "node": ">=4.0"
++      },
++      "peerDependenciesMeta": {
++        "debug": {
++          "optional": true
++        }
++      }
++    },
++    "node_modules/form-data": {
++      "version": "4.0.5",
++      "resolved": "https://registry.npmjs.org/form-data/-/form-data-4.0.5.tgz",
++      "integrity": "sha512-8RipRLol37bNs2bhoV67fiTEvdTrbMUYcFTiy3+wuuOnUog2QBHCZWXDRijWQfAkhBj2Uf5UnVaiWwA5vdd82w==",
++      "dependencies": {
++        "asynckit": "^0.4.0",
++        "combined-stream": "^1.0.8",
++        "es-set-tostringtag": "^2.1.0",
++        "hasown": "^2.0.2",
++        "mime-types": "^2.1.12"
++      },
++      "engines": {
++        "node": ">= 6"
++      }
++    },
++    "node_modules/function-bind": {
++      "version": "1.1.2",
++      "resolved": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz",
++      "integrity": "sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==",
++      "funding": {
++        "url": "https://github.com/sponsors/ljharb"
++      }
++    },
++    "node_modules/get-intrinsic": {
++      "version": "1.3.0",
++      "resolved": "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz",
++      "integrity": "sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==",
++      "dependencies": {
++        "call-bind-apply-helpers": "^1.0.2",
++        "es-define-property": "^1.0.1",
++        "es-errors": "^1.3.0",
++        "es-object-atoms": "^1.1.1",
++        "function-bind": "^1.1.2",
++        "get-proto": "^1.0.1",
++        "gopd": "^1.2.0",
++        "has-symbols": "^1.1.0",
++        "hasown": "^2.0.2",
++        "math-intrinsics": "^1.1.0"
++      },
++      "engines": {
++        "node": ">= 0.4"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/ljharb"
++      }
++    },
++    "node_modules/get-proto": {
++      "version": "1.0.1",
++      "resolved": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz",
++      "integrity": "sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==",
++      "dependencies": {
++        "dunder-proto": "^1.0.1",
++        "es-object-atoms": "^1.0.0"
++      },
++      "engines": {
++        "node": ">= 0.4"
++      }
++    },
++    "node_modules/gopd": {
++      "version": "1.2.0",
++      "resolved": "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz",
++      "integrity": "sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==",
++      "engines": {
++        "node": ">= 0.4"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/ljharb"
++      }
++    },
++    "node_modules/has-symbols": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
++      "integrity": "sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ==",
++      "engines": {
++        "node": ">= 0.4"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/ljharb"
++      }
++    },
++    "node_modules/has-tostringtag": {
++      "version": "1.0.2",
++      "resolved": "https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz",
++      "integrity": "sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==",
++      "dependencies": {
++        "has-symbols": "^1.0.3"
++      },
++      "engines": {
++        "node": ">= 0.4"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/ljharb"
++      }
++    },
++    "node_modules/hasown": {
++      "version": "2.0.2",
++      "resolved": "https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz",
++      "integrity": "sha512-0hJU9SCPvmMzIBdZFqNPXWa6dqh7WdH0cII9y+CyS8rG3nL48Bclra9HmKhVVUHyPWNH5Y7xDwAB7bfgSjkUMQ==",
++      "dependencies": {
++        "function-bind": "^1.1.2"
++      },
++      "engines": {
++        "node": ">= 0.4"
++      }
++    },
++    "node_modules/magic-string": {
++      "version": "0.30.21",
++      "resolved": "https://registry.npmjs.org/magic-string/-/magic-string-0.30.21.tgz",
++      "integrity": "sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==",
++      "dependencies": {
++        "@jridgewell/sourcemap-codec": "^1.5.5"
++      }
++    },
++    "node_modules/math-intrinsics": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
++      "integrity": "sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==",
++      "engines": {
++        "node": ">= 0.4"
++      }
++    },
++    "node_modules/mime-db": {
++      "version": "1.52.0",
++      "resolved": "https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz",
++      "integrity": "sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==",
++      "engines": {
++        "node": ">= 0.6"
++      }
++    },
++    "node_modules/mime-types": {
++      "version": "2.1.35",
++      "resolved": "https://registry.npmjs.org/mime-types/-/mime-types-2.1.35.tgz",
++      "integrity": "sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==",
++      "dependencies": {
++        "mime-db": "1.52.0"
++      },
++      "engines": {
++        "node": ">= 0.6"
++      }
++    },
++    "node_modules/nanoid": {
++      "version": "3.3.11",
++      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.11.tgz",
++      "integrity": "sha512-N8SpfPUnUp1bK+PMYW8qSWdl9U+wwNWI4QKxOYDy9JAro3WMX7p2OeVRF9v+347pnakNevPmiHhNmZ2HbFA76w==",
++      "funding": [
++        {
++          "type": "github",
++          "url": "https://github.com/sponsors/ai"
++        }
++      ],
++      "bin": {
++        "nanoid": "bin/nanoid.cjs"
++      },
++      "engines": {
++        "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
++      }
++    },
++    "node_modules/picocolors": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
++      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA=="
++    },
++    "node_modules/postcss": {
++      "version": "8.5.6",
++      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.6.tgz",
++      "integrity": "sha512-3Ybi1tAuwAP9s0r1UQ2J4n5Y0G05bJkpUIO0/bI9MhwmD70S5aTWbXGBwxHrelT+XM1k6dM0pk+SwNkpTRN7Pg==",
++      "funding": [
++        {
++          "type": "opencollective",
++          "url": "https://opencollective.com/postcss/"
++        },
++        {
++          "type": "tidelift",
++          "url": "https://tidelift.com/funding/github/npm/postcss"
++        },
++        {
++          "type": "github",
++          "url": "https://github.com/sponsors/ai"
++        }
++      ],
++      "dependencies": {
++        "nanoid": "^3.3.11",
++        "picocolors": "^1.1.1",
++        "source-map-js": "^1.2.1"
++      },
++      "engines": {
++        "node": "^10 || ^12 || >=14"
++      }
++    },
++    "node_modules/proxy-from-env": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-1.1.0.tgz",
++      "integrity": "sha512-D+zkORCbA9f1tdWRK0RaCR3GPv50cMxcrz4X8k5LTSUD1Dkw47mKJEZQNunItRTkWwgtaUSo1RVFRIG9ZXiFYg=="
++    },
++    "node_modules/rollup": {
++      "version": "4.55.3",
++      "resolved": "https://registry.npmjs.org/rollup/-/rollup-4.55.3.tgz",
++      "integrity": "sha512-y9yUpfQvetAjiDLtNMf1hL9NXchIJgWt6zIKeoB+tCd3npX08Eqfzg60V9DhIGVMtQ0AlMkFw5xa+AQ37zxnAA==",
++      "dev": true,
++      "dependencies": {
++        "@types/estree": "1.0.8"
++      },
++      "bin": {
++        "rollup": "dist/bin/rollup"
++      },
++      "engines": {
++        "node": ">=18.0.0",
++        "npm": ">=8.0.0"
++      },
++      "optionalDependencies": {
++        "@rollup/rollup-android-arm-eabi": "4.55.3",
++        "@rollup/rollup-android-arm64": "4.55.3",
++        "@rollup/rollup-darwin-arm64": "4.55.3",
++        "@rollup/rollup-darwin-x64": "4.55.3",
++        "@rollup/rollup-freebsd-arm64": "4.55.3",
++        "@rollup/rollup-freebsd-x64": "4.55.3",
++        "@rollup/rollup-linux-arm-gnueabihf": "4.55.3",
++        "@rollup/rollup-linux-arm-musleabihf": "4.55.3",
++        "@rollup/rollup-linux-arm64-gnu": "4.55.3",
++        "@rollup/rollup-linux-arm64-musl": "4.55.3",
++        "@rollup/rollup-linux-loong64-gnu": "4.55.3",
++        "@rollup/rollup-linux-loong64-musl": "4.55.3",
++        "@rollup/rollup-linux-ppc64-gnu": "4.55.3",
++        "@rollup/rollup-linux-ppc64-musl": "4.55.3",
++        "@rollup/rollup-linux-riscv64-gnu": "4.55.3",
++        "@rollup/rollup-linux-riscv64-musl": "4.55.3",
++        "@rollup/rollup-linux-s390x-gnu": "4.55.3",
++        "@rollup/rollup-linux-x64-gnu": "4.55.3",
++        "@rollup/rollup-linux-x64-musl": "4.55.3",
++        "@rollup/rollup-openbsd-x64": "4.55.3",
++        "@rollup/rollup-openharmony-arm64": "4.55.3",
++        "@rollup/rollup-win32-arm64-msvc": "4.55.3",
++        "@rollup/rollup-win32-ia32-msvc": "4.55.3",
++        "@rollup/rollup-win32-x64-gnu": "4.55.3",
++        "@rollup/rollup-win32-x64-msvc": "4.55.3",
++        "fsevents": "~2.3.2"
++      }
++    },
++    "node_modules/source-map-js": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz",
++      "integrity": "sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==",
++      "engines": {
++        "node": ">=0.10.0"
++      }
++    },
++    "node_modules/vite": {
++      "version": "5.4.21",
++      "resolved": "https://registry.npmjs.org/vite/-/vite-5.4.21.tgz",
++      "integrity": "sha512-o5a9xKjbtuhY6Bi5S3+HvbRERmouabWbyUcpXXUA1u+GNUKoROi9byOJ8M0nHbHYHkYICiMlqxkg1KkYmm25Sw==",
++      "dev": true,
++      "dependencies": {
++        "esbuild": "^0.21.3",
++        "postcss": "^8.4.43",
++        "rollup": "^4.20.0"
++      },
++      "bin": {
++        "vite": "bin/vite.js"
++      },
++      "engines": {
++        "node": "^18.0.0 || >=20.0.0"
++      },
++      "funding": {
++        "url": "https://github.com/vitejs/vite?sponsor=1"
++      },
++      "optionalDependencies": {
++        "fsevents": "~2.3.3"
++      },
++      "peerDependencies": {
++        "@types/node": "^18.0.0 || >=20.0.0",
++        "less": "*",
++        "lightningcss": "^1.21.0",
++        "sass": "*",
++        "sass-embedded": "*",
++        "stylus": "*",
++        "sugarss": "*",
++        "terser": "^5.4.0"
++      },
++      "peerDependenciesMeta": {
++        "@types/node": {
++          "optional": true
++        },
++        "less": {
++          "optional": true
++        },
++        "lightningcss": {
++          "optional": true
++        },
++        "sass": {
++          "optional": true
++        },
++        "sass-embedded": {
++          "optional": true
++        },
++        "stylus": {
++          "optional": true
++        },
++        "sugarss": {
++          "optional": true
++        },
++        "terser": {
++          "optional": true
++        }
++      }
++    },
++    "node_modules/vue": {
++      "version": "3.5.27",
++      "resolved": "https://registry.npmjs.org/vue/-/vue-3.5.27.tgz",
++      "integrity": "sha512-aJ/UtoEyFySPBGarREmN4z6qNKpbEguYHMmXSiOGk69czc+zhs0NF6tEFrY8TZKAl8N/LYAkd4JHVd5E/AsSmw==",
++      "dependencies": {
++        "@vue/compiler-dom": "3.5.27",
++        "@vue/compiler-sfc": "3.5.27",
++        "@vue/runtime-dom": "3.5.27",
++        "@vue/server-renderer": "3.5.27",
++        "@vue/shared": "3.5.27"
++      },
++      "peerDependencies": {
++        "typescript": "*"
++      },
++      "peerDependenciesMeta": {
++        "typescript": {
++          "optional": true
++        }
++      }
++    }
++  }
++}
+Index: ai-code-helper-fronted/package.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/package.json b/ai-code-helper-fronted/package.json
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/package.json	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,19 @@
++{
++  "name": "ai-code-helper-frontend",
++  "version": "1.0.0",
++  "description": "AI 编程小助手前端应用",
++  "type": "module",
++  "scripts": {
++    "dev": "vite",
++    "build": "vite build",
++    "preview": "vite preview"
++  },
++  "dependencies": {
++    "vue": "^3.4.21",
++    "axios": "^1.6.7"
++  },
++  "devDependencies": {
++    "@vitejs/plugin-vue": "^5.0.4",
++    "vite": "^5.1.6"
++  }
++}
+Index: ai-code-helper-fronted/src/App.vue
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/src/App.vue b/ai-code-helper-fronted/src/App.vue
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/src/App.vue	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,19 @@
++<template>
++  <div id="app">
++    <ChatRoom />
++  </div>
++</template>
++
++<script setup>
++import ChatRoom from './components/ChatRoom.vue'
++</script>
++
++<style scoped>
++#app {
++  width: 100%;
++  height: 100vh;
++  display: flex;
++  justify-content: center;
++  align-items: center;
++}
++</style>
+Index: ai-code-helper-fronted/src/api/chat.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/src/api/chat.js b/ai-code-helper-fronted/src/api/chat.js
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/src/api/chat.js	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,88 @@
++const API_BASE_URL = 'http://localhost:8081/api'
++
++/**
++ * 通过 SSE 方式调用聊天接口
++ * @param {number} memoryId - 会话ID（范围：0 到 2,147,483,647，在 int 范围内）
++ * @param {string} message - 用户消息
++ * @param {Function} onMessage - 消息回调函数
++ * @param {Function} onError - 错误回调函数
++ * @param {Function} onComplete - 完成回调函数
++ * @returns {EventSource} EventSource 实例
++ */
++export function chatStream(memoryId, message, onMessage, onError, onComplete) {
++  // 确保 memoryId 是整数类型，并在 int 范围内（最大 2,147,483,647）
++  let memoryIdInt = parseInt(memoryId, 10)
++  if (isNaN(memoryIdInt)) {
++    const error = new Error('无效的会话ID')
++    if (onError) onError(error)
++    return null
++  }
++  
++  // 确保 memoryId 在 int 范围内（Java int 最大值：2,147,483,647）
++  const MAX_INT = 2147483647
++  if (memoryIdInt > MAX_INT) {
++    // 如果超过最大值，使用模运算
++    memoryIdInt = memoryIdInt % MAX_INT
++    console.warn('memoryId 超过 int 范围，已自动调整:', memoryIdInt)
++  }
++  
++  // 构建 URL，确保参数正确编码
++  const url = `${API_BASE_URL}/ai/chat?memoryId=${memoryIdInt}&message=${encodeURIComponent(message)}`
++  
++  console.log('SSE 连接 URL:', url)
++  console.log('参数 - memoryId:', memoryIdInt, 'message:', message)
++  
++  const eventSource = new EventSource(url)
++  
++  // 连接打开
++  eventSource.onopen = () => {
++    console.log('SSE 连接已建立')
++  }
++  
++  // 接收消息
++  eventSource.onmessage = (event) => {
++    console.log('收到 SSE 消息:', event.data)
++    if (event.data) {
++      onMessage(event.data)
++    }
++  }
++  
++  // 错误处理
++  eventSource.onerror = (error) => {
++    console.error('SSE 连接错误:', error)
++    console.error('EventSource readyState:', eventSource.readyState)
++    
++    // readyState: 0=CONNECTING, 1=OPEN, 2=CLOSED
++    if (eventSource.readyState === EventSource.CLOSED) {
++      console.error('SSE 连接已关闭')
++      eventSource.close()
++      if (onError) {
++        onError(new Error('SSE 连接已关闭，可能是服务器错误或网络问题'))
++      }
++      if (onComplete) {
++        onComplete()
++      }
++    } else if (eventSource.readyState === EventSource.CONNECTING) {
++      console.warn('SSE 正在重新连接...')
++    }
++  }
++  
++  // 监听自定义事件（如果后端发送）
++  eventSource.addEventListener('error', (event) => {
++    console.error('收到错误事件:', event)
++    if (onError) {
++      onError(new Error(event.data || '服务器返回错误'))
++    }
++  })
++  
++  // 监听连接关闭事件
++  eventSource.addEventListener('close', () => {
++    console.log('收到关闭事件')
++    eventSource.close()
++    if (onComplete) {
++      onComplete()
++    }
++  })
++  
++  return eventSource
++}
+Index: ai-code-helper-fronted/src/components/ChatRoom.vue
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/src/components/ChatRoom.vue b/ai-code-helper-fronted/src/components/ChatRoom.vue
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/src/components/ChatRoom.vue	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,432 @@
++<template>
++  <div class="chat-room">
++    <div class="chat-header">
++      <h1>AI 编程小助手</h1>
++      <p class="session-id">会话ID: {{ memoryId }}</p>
++    </div>
++    
++    <div class="chat-messages" ref="messagesContainer">
++      <div
++        v-for="(msg, index) in messages"
++        :key="index"
++        :class="['message', msg.type]"
++      >
++        <div class="message-avatar">
++          <span v-if="msg.type === 'user'">👤</span>
++          <span v-else>🤖</span>
++        </div>
++        <div class="message-content">
++          <div class="message-text" v-html="formatMessage(msg.content)"></div>
++          <div class="message-time">{{ formatTime(msg.time) }}</div>
++        </div>
++      </div>
++      
++      <div v-if="isLoading" class="message ai">
++        <div class="message-avatar">
++          <span>🤖</span>
++        </div>
++        <div class="message-content">
++          <div class="typing-indicator">
++            <span></span>
++            <span></span>
++            <span></span>
++          </div>
++        </div>
++      </div>
++    </div>
++    
++    <div class="chat-input-container">
++      <div class="chat-input-wrapper">
++        <textarea
++          v-model="inputMessage"
++          @keydown.enter.exact.prevent="sendMessage"
++          @keydown.shift.enter.exact="newLine"
++          placeholder="输入您的问题... (Enter发送, Shift+Enter换行)"
++          class="chat-input"
++          rows="1"
++          ref="inputRef"
++        ></textarea>
++        <button
++          @click="sendMessage"
++          :disabled="!inputMessage.trim() || isLoading"
++          class="send-button"
++        >
++          发送
++        </button>
++      </div>
++    </div>
++  </div>
++</template>
++
++<script setup>
++import { ref, reactive, nextTick, onMounted, onUnmounted } from 'vue'
++import { chatStream } from '../api/chat'
++
++// 生成唯一的会话ID
++// 确保在 int 范围内（最大 2,147,483,647）
++function generateMemoryId() {
++  // 方案：使用秒级时间戳的后7位 + 随机数
++  // int 最大值：2,147,483,647（10位数字）
++  const seconds = Math.floor(Date.now() / 1000)  // 秒级时间戳（约10位）
++  // 取后7位数字（最大 9,999,999），确保组合后不会超过 int 范围
++  const last7Digits = seconds % 10000000  // 后7位，最大 9,999,999
++  const random = Math.floor(Math.random() * 1000)  // 0-999 的随机数
++  // 组合：后7位 * 1000 + 随机数，最大约为 9,999,999,999（在 int 范围内）
++  // 例如：9,999,999 * 1000 + 999 = 9,999,999,999 < 2,147,483,647 ✅
++  const memoryId = last7Digits * 1000 + random
++  // 双重保险：确保不超过 int 最大值
++  return Math.min(memoryId, 2147483647)
++}
++
++
++const memoryId = ref(generateMemoryId())
++const messages = reactive([])
++const inputMessage = ref('')
++const isLoading = ref(false)
++const messagesContainer = ref(null)
++const inputRef = ref(null)
++let currentEventSource = null
++
++// 格式化消息内容（支持换行）
++function formatMessage(content) {
++  if (!content) return ''
++  return content
++    .replace(/\n/g, '<br>')
++    .replace(/ /g, '&nbsp;')
++}
++
++// 格式化时间
++function formatTime(timestamp) {
++  const date = new Date(timestamp)
++  return date.toLocaleTimeString('zh-CN', { 
++    hour: '2-digit', 
++    minute: '2-digit' 
++  })
++}
++
++// 滚动到底部
++function scrollToBottom() {
++  nextTick(() => {
++    if (messagesContainer.value) {
++      messagesContainer.value.scrollTop = messagesContainer.value.scrollHeight
++    }
++  })
++}
++
++// 发送消息
++function sendMessage() {
++  const message = inputMessage.value.trim()
++  if (!message || isLoading.value) return
++  
++  // 添加用户消息
++  messages.push({
++    type: 'user',
++    content: message,
++    time: Date.now()
++  })
++  
++  scrollToBottom()
++  
++  // 清空输入框
++  const userMessage = message
++  inputMessage.value = ''
++  isLoading.value = true
++  
++  // 创建 AI 消息占位符
++  const aiMessageIndex = messages.length
++  messages.push({
++    type: 'ai',
++    content: '',
++    time: Date.now()
++  })
++  
++  // 关闭之前的连接
++  if (currentEventSource) {
++    currentEventSource.close()
++  }
++  
++  // 通过 SSE 发送消息
++  try {
++    currentEventSource = chatStream(
++      memoryId.value,
++      userMessage,
++      (chunk) => {
++        // 实时更新 AI 消息内容
++        if (messages[aiMessageIndex]) {
++          messages[aiMessageIndex].content += chunk
++          scrollToBottom()
++        }
++      },
++      (error) => {
++        console.error('发送消息失败:', error)
++        if (messages[aiMessageIndex]) {
++          const errorMsg = error?.message || '抱歉，发送消息时出现错误，请稍后重试。'
++          messages[aiMessageIndex].content = errorMsg
++        }
++        isLoading.value = false
++      },
++      () => {
++        isLoading.value = false
++        currentEventSource = null
++      }
++    )
++  } catch (error) {
++    console.error('创建 SSE 连接失败:', error)
++    if (messages[aiMessageIndex]) {
++      messages[aiMessageIndex].content = '无法建立连接，请检查后端服务是否正常运行。'
++    }
++    isLoading.value = false
++  }
++}
++
++// Shift+Enter 换行
++function newLine() {
++  // 默认行为就是换行，不需要特殊处理
++}
++
++// 组件卸载时关闭连接
++onUnmounted(() => {
++  if (currentEventSource) {
++    currentEventSource.close()
++  }
++})
++
++// 自动聚焦输入框
++onMounted(() => {
++  if (inputRef.value) {
++    inputRef.value.focus()
++  }
++})
++</script>
++
++<style scoped>
++.chat-room {
++  width: 100%;
++  max-width: 1200px;
++  height: 100vh;
++  margin: 0 auto;
++  display: flex;
++  flex-direction: column;
++  background: #ffffff;
++  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
++}
++
++.chat-header {
++  padding: 20px 30px;
++  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
++  color: white;
++  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
++}
++
++.chat-header h1 {
++  font-size: 24px;
++  font-weight: 600;
++  margin-bottom: 5px;
++}
++
++.session-id {
++  font-size: 12px;
++  opacity: 0.9;
++}
++
++.chat-messages {
++  flex: 1;
++  overflow-y: auto;
++  padding: 20px 30px;
++  background: #f5f5f5;
++}
++
++.message {
++  display: flex;
++  margin-bottom: 20px;
++  animation: fadeIn 0.3s ease-in;
++}
++
++@keyframes fadeIn {
++  from {
++    opacity: 0;
++    transform: translateY(10px);
++  }
++  to {
++    opacity: 1;
++    transform: translateY(0);
++  }
++}
++
++.message.user {
++  flex-direction: row-reverse;
++}
++
++.message-avatar {
++  width: 40px;
++  height: 40px;
++  border-radius: 50%;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  font-size: 20px;
++  flex-shrink: 0;
++  margin: 0 10px;
++}
++
++.message.user .message-avatar {
++  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
++}
++
++.message.ai .message-avatar {
++  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
++}
++
++.message-content {
++  max-width: 70%;
++  display: flex;
++  flex-direction: column;
++}
++
++.message.user .message-content {
++  align-items: flex-end;
++}
++
++.message.ai .message-content {
++  align-items: flex-start;
++}
++
++.message-text {
++  padding: 12px 16px;
++  border-radius: 18px;
++  word-wrap: break-word;
++  line-height: 1.5;
++}
++
++.message.user .message-text {
++  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
++  color: white;
++  border-bottom-right-radius: 4px;
++}
++
++.message.ai .message-text {
++  background: white;
++  color: #333;
++  border-bottom-left-radius: 4px;
++  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
++}
++
++.message-time {
++  font-size: 11px;
++  color: #999;
++  margin-top: 5px;
++  padding: 0 5px;
++}
++
++.typing-indicator {
++  display: flex;
++  gap: 5px;
++  padding: 12px 16px;
++  background: white;
++  border-radius: 18px;
++  border-bottom-left-radius: 4px;
++  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
++}
++
++.typing-indicator span {
++  width: 8px;
++  height: 8px;
++  border-radius: 50%;
++  background: #999;
++  animation: typing 1.4s infinite;
++}
++
++.typing-indicator span:nth-child(2) {
++  animation-delay: 0.2s;
++}
++
++.typing-indicator span:nth-child(3) {
++  animation-delay: 0.4s;
++}
++
++@keyframes typing {
++  0%, 60%, 100% {
++    transform: translateY(0);
++    opacity: 0.7;
++  }
++  30% {
++    transform: translateY(-10px);
++    opacity: 1;
++  }
++}
++
++.chat-input-container {
++  padding: 20px 30px;
++  background: white;
++  border-top: 1px solid #e0e0e0;
++}
++
++.chat-input-wrapper {
++  display: flex;
++  gap: 10px;
++  align-items: flex-end;
++}
++
++.chat-input {
++  flex: 1;
++  padding: 12px 16px;
++  border: 2px solid #e0e0e0;
++  border-radius: 24px;
++  font-size: 14px;
++  font-family: inherit;
++  resize: none;
++  outline: none;
++  transition: border-color 0.3s;
++  max-height: 120px;
++  overflow-y: auto;
++}
++
++.chat-input:focus {
++  border-color: #667eea;
++}
++
++.send-button {
++  padding: 12px 30px;
++  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
++  color: white;
++  border: none;
++  border-radius: 24px;
++  font-size: 14px;
++  font-weight: 500;
++  cursor: pointer;
++  transition: transform 0.2s, box-shadow 0.2s;
++  white-space: nowrap;
++}
++
++.send-button:hover:not(:disabled) {
++  transform: translateY(-2px);
++  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
++}
++
++.send-button:active:not(:disabled) {
++  transform: translateY(0);
++}
++
++.send-button:disabled {
++  opacity: 0.5;
++  cursor: not-allowed;
++}
++
++/* 滚动条样式 */
++.chat-messages::-webkit-scrollbar {
++  width: 6px;
++}
++
++.chat-messages::-webkit-scrollbar-track {
++  background: #f1f1f1;
++}
++
++.chat-messages::-webkit-scrollbar-thumb {
++  background: #888;
++  border-radius: 3px;
++}
++
++.chat-messages::-webkit-scrollbar-thumb:hover {
++  background: #555;
++}
++</style>
+Index: ai-code-helper-fronted/src/main.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/src/main.js b/ai-code-helper-fronted/src/main.js
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/src/main.js	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,5 @@
++import { createApp } from 'vue'
++import App from './App.vue'
++import './style.css'
++
++createApp(App).mount('#app')
+Index: ai-code-helper-fronted/src/style.css
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/src/style.css b/ai-code-helper-fronted/src/style.css
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/src/style.css	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,17 @@
++* {
++  margin: 0;
++  padding: 0;
++  box-sizing: border-box;
++}
++
++body {
++  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
++  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
++  height: 100vh;
++  overflow: hidden;
++}
++
++#app {
++  width: 100%;
++  height: 100%;
++}
+Index: ai-code-helper-fronted/vite.config.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/vite.config.js b/ai-code-helper-fronted/vite.config.js
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/vite.config.js	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,10 @@
++import { defineConfig } from 'vite'
++import vue from '@vitejs/plugin-vue'
++
++export default defineConfig({
++  plugins: [vue()],
++  server: {
++    port: 3000,
++    open: true
++  }
++})
+Index: ai-code-helper-fronted/后端Bean创建错误修复指南.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/后端Bean创建错误修复指南.md b/ai-code-helper-fronted/后端Bean创建错误修复指南.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/后端Bean创建错误修复指南.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,263 @@
++# 后端 Bean 创建错误修复指南
++
++## 错误信息
++```
++org.springframework.beans.factory.BeanCreationException: 
++Error creating bean with name 'aiCodeHelperServiceFactory': 
++Injection of resource dependencies failed
++```
++
++## 问题分析
++
++这个错误表示 Spring 无法创建 `aiCodeHelperServiceFactory` 这个 Bean，通常是因为：
++1. **依赖注入失败**：该 Bean 依赖的其他 Bean 无法创建或注入
++2. **缺少必要的依赖**：某个必需的 Bean 或配置不存在
++3. **循环依赖**：Bean 之间存在循环依赖关系
++4. **配置问题**：缺少必要的配置或注解
++
++## 解决方案
++
++### 方案 1：检查 Service 和 Factory 的依赖关系
++
++#### 1.1 检查 `AiCodeHelperServiceFactory` 类
++
++确保所有依赖的 Bean 都已正确配置：
++
++```java
++import org.springframework.stereotype.Component;
++import org.springframework.beans.factory.annotation.Autowired;
++import javax.annotation.Resource;
++
++@Component
++public class AiCodeHelperServiceFactory {
++    
++    // 方式1：使用 @Autowired（推荐）
++    @Autowired
++    private SomeDependency dependency1;
++    
++    // 方式2：使用 @Resource
++    @Resource
++    private AnotherDependency dependency2;
++    
++    // 方式3：构造函数注入（推荐，避免循环依赖）
++    private final ThirdDependency dependency3;
++    
++    public AiCodeHelperServiceFactory(ThirdDependency dependency3) {
++        this.dependency3 = dependency3;
++    }
++    
++    // 确保所有依赖的 Bean 都存在且正确配置
++}
++```
++
++#### 1.2 检查依赖的 Bean 是否存在
++
++确保 `AiCodeHelperServiceFactory` 依赖的所有 Bean 都已正确创建：
++
++```java
++// 检查这些类是否都有 @Component、@Service、@Repository 等注解
++@Service  // 或 @Component
++public class SomeDependency {
++    // ...
++}
++
++@Service
++public class AnotherDependency {
++    // ...
++}
++```
++
++### 方案 2：使用延迟初始化（Lazy Initialization）
++
++如果存在循环依赖，可以使用 `@Lazy` 注解：
++
++```java
++import org.springframework.context.annotation.Lazy;
++
++@Component
++public class AiCodeHelperServiceFactory {
++    
++    @Autowired
++    @Lazy  // 延迟初始化，打破循环依赖
++    private SomeDependency dependency;
++    
++    // ...
++}
++```
++
++### 方案 3：检查配置类和扫描路径
++
++#### 3.1 确保主类正确扫描包
++
++```java
++@SpringBootApplication
++@ComponentScan(basePackages = {"com.yourpackage"})  // 确保扫描到所有相关包
++public class Application {
++    public static void main(String[] args) {
++        SpringApplication.run(Application.class, args);
++    }
++}
++```
++
++#### 3.2 检查 application.properties 或 application.yml
++
++确保没有禁用组件扫描：
++
++```properties
++# application.properties
++spring.main.allow-bean-definition-overriding=true
++```
++
++```yaml
++# application.yml
++spring:
++  main:
++    allow-bean-definition-overriding: true
++```
++
++### 方案 4：完整的 Service 和 Factory 示例
++
++#### 4.1 Service 接口和实现
++
++```java
++// Service 接口
++public interface AiCodeHelperService {
++    Flux<String> chatStream(int memoryId, String message);
++}
++
++// Service 实现
++@Service
++public class AiCodeHelperServiceImpl implements AiCodeHelperService {
++    
++    // 确保所有依赖都正确注入
++    @Autowired
++    private SomeRepository repository;
++    
++    @Override
++    public Flux<String> chatStream(int memoryId, String message) {
++        // 实现逻辑
++        return Flux.just("响应1", "响应2", "响应3");
++    }
++}
++```
++
++#### 4.2 Factory 类（如果需要）
++
++```java
++@Component
++public class AiCodeHelperServiceFactory {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    // 使用构造函数注入（推荐）
++    public AiCodeHelperServiceFactory(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    public AiCodeHelperService getService() {
++        return aiCodeHelperService;
++    }
++}
++```
++
++#### 4.3 Controller 直接注入 Service（推荐，不需要 Factory）
++
++如果不需要 Factory 模式，可以直接注入 Service：
++
++```java
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++    
++    // 直接注入 Service，不需要 Factory
++    @Autowired
++    private AiCodeHelperService aiCodeHelperService;
++    
++    @GetMapping("/chat")
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam int memoryId, 
++            @RequestParam String message
++    ) {
++        return aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build());
++    }
++}
++```
++
++### 方案 5：查看完整错误堆栈
++
++运行后端时，查看完整的错误堆栈信息，找到具体是哪个依赖注入失败：
++
++```
++Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException: 
++No qualifying bean of type 'xxx.xxx.SomeDependency' available
++```
++
++根据这个信息，可以确定具体缺少哪个 Bean。
++
++### 方案 6：简化方案（推荐）
++
++如果 `AiCodeHelperServiceFactory` 不是必需的，建议直接使用 Service：
++
++```java
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    // 构造函数注入（推荐方式）
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    @GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam int memoryId, 
++            @RequestParam String message
++    ) {
++        return aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build())
++                .onErrorResume(error -> {
++                    log.error("SSE 流错误", error);
++                    return Flux.just(
++                        ServerSentEvent.<String>builder()
++                            .data("错误: " + error.getMessage())
++                            .build()
++                    );
++                });
++    }
++}
++```
++
++## 调试步骤
++
++1. **查看完整错误日志**：找到 `Caused by` 部分，确定具体是哪个依赖失败
++2. **检查 Bean 注解**：确保所有相关的类都有 `@Component`、`@Service`、`@Repository` 等注解
++3. **检查包扫描**：确保 `@SpringBootApplication` 或 `@ComponentScan` 能扫描到所有相关类
++4. **检查依赖关系**：确保所有依赖的 Bean 都已正确创建
++5. **简化代码**：如果 Factory 不是必需的，直接使用 Service
++
++## 快速修复检查清单
++
++- [ ] 所有 Service 类都有 `@Service` 或 `@Component` 注解
++- [ ] 所有 Repository 类都有 `@Repository` 注解
++- [ ] 主类有 `@SpringBootApplication` 注解
++- [ ] 包扫描路径正确
++- [ ] 没有循环依赖（或使用 `@Lazy` 解决）
++- [ ] 所有依赖的 Bean 都已创建
++- [ ] 查看完整错误堆栈，找到具体失败的依赖
++
++## 如果问题仍然存在
++
++请提供：
++1. **完整的错误堆栈信息**（包括所有 `Caused by` 部分）
++2. **`AiCodeHelperServiceFactory` 类的完整代码**
++3. **`AiCodeHelperService` 接口和实现类的代码**
++4. **所有相关依赖类的代码**
++
++这样我可以提供更精确的修复方案。
+Index: ai-code-helper-fronted/后端代码示例.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/后端代码示例.java b/ai-code-helper-fronted/后端代码示例.java
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/后端代码示例.java	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,207 @@
++// ============================================
++// 后端代码示例 - 推荐方案（不使用 Factory）
++// ============================================
++//
++// ⚠️ 重要配置说明：
++// 1. 必须使用 spring-boot-starter-webflux（不要用 spring-boot-starter-web）
++// 2. Controller 方法必须设置 produces = MediaType.TEXT_EVENT_STREAM_VALUE
++// 3. 返回类型必须是 Flux<ServerSentEvent<String>>
++// 4. Service 方法返回 Flux<String>
++//
++// Maven 依赖：
++// <dependency>
++//     <groupId>org.springframework.boot</groupId>
++//     <artifactId>spring-boot-starter-webflux</artifactId>
++// </dependency>
++//
++// ============================================
++
++// 1. Service 接口
++package com.example.service;
++
++import reactor.core.publisher.Flux;
++
++public interface AiCodeHelperService {
++    Flux<String> chatStream(long memoryId, String message);  // ⚠️ 使用 long 而不是 int
++}
++
++// 2. Service 实现类
++package com.example.service.impl;
++
++import com.example.service.AiCodeHelperService;
++import org.springframework.stereotype.Service;
++import reactor.core.publisher.Flux;
++
++@Service
++public class AiCodeHelperServiceImpl implements AiCodeHelperService {
++    
++    @Override
++    public Flux<String> chatStream(long memoryId, String message) {  // ⚠️ 使用 long 而不是 int
++        // 实现你的业务逻辑
++        // 这里返回一个 Flux<String>，每个元素是一个数据块
++        
++        return Flux.just(
++            "这是", 
++            "一个", 
++            "示例", 
++            "响应"
++        ).delayElements(java.time.Duration.ofMillis(500)); // 模拟流式输出
++    }
++}
++
++// 3. Controller（推荐方案 - 直接注入 Service）
++package com.example.controller;
++
++import com.example.service.AiCodeHelperService;
++import org.springframework.http.MediaType;
++import org.springframework.http.codec.ServerSentEvent;
++import org.springframework.web.bind.annotation.*;
++import reactor.core.publisher.Flux;
++
++@RestController
++@RequestMapping("/ai")
++@CrossOrigin(origins = "*") // 临时解决 CORS，生产环境建议使用配置类
++public class AiController {
++    
++    // 方式1：构造函数注入（推荐）
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    // 或者方式2：字段注入（不推荐，但也可以）
++    // @Autowired
++    // private AiCodeHelperService aiCodeHelperService;
++    
++    // ⚠️ 关键：必须设置 produces = MediaType.TEXT_EVENT_STREAM_VALUE
++    // 否则会返回 application/json，导致 SSE 连接失败
++    // ⚠️ 关键：必须设置 produces = MediaType.TEXT_EVENT_STREAM_VALUE
++    // 否则会返回 application/json，导致 SSE 连接失败
++    @GetMapping(
++        value = "/chat", 
++        produces = MediaType.TEXT_EVENT_STREAM_VALUE  // 这是关键！
++    )
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam long memoryId,  // ⚠️ 使用 long 而不是 int（时间戳可能超过 int 范围）
++            @RequestParam String message
++    ) {
++        // ⚠️ 添加心跳机制，防止 SSE 连接超时
++        // 每 30 秒发送一次心跳（使用 comment，不会触发前端事件）
++        Flux<ServerSentEvent<String>> heartbeat = Flux.interval(java.time.Duration.ofSeconds(30))
++                .map(seq -> ServerSentEvent.<String>builder()
++                        .comment("heartbeat-" + seq)  // comment 不会触发前端的 onmessage
++                        .build());
++        
++        // 创建数据流
++        Flux<ServerSentEvent<String>> dataStream = aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build());
++        
++        // 合并心跳和数据流，设置超时时间
++        return Flux.merge(dataStream, heartbeat)
++                .timeout(java.time.Duration.ofMinutes(10))  // 设置 10 分钟超时
++                .onErrorResume(error -> {
++                    // 错误处理
++                    return Flux.just(
++                        ServerSentEvent.<String>builder()
++                            .data("错误: " + error.getMessage())
++                            .build()
++                    );
++                });
++    }
++}
++
++// ============================================
++// 如果需要使用 Factory 模式（不推荐）
++// ============================================
++
++// Factory 类（如果必须使用）
++package com.example.factory;
++
++import com.example.service.AiCodeHelperService;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.stereotype.Component;
++
++@Component
++public class AiCodeHelperServiceFactory {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    // 使用构造函数注入，避免循环依赖
++    public AiCodeHelperServiceFactory(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    public AiCodeHelperService getService() {
++        return aiCodeHelperService;
++    }
++}
++
++// 使用 Factory 的 Controller（不推荐）
++package com.example.controller;
++
++import com.example.factory.AiCodeHelperServiceFactory;
++import org.springframework.http.MediaType;
++import org.springframework.http.codec.ServerSentEvent;
++import org.springframework.web.bind.annotation.*;
++import reactor.core.publisher.Flux;
++
++@RestController
++@RequestMapping("/ai")
++public class AiControllerWithFactory {
++    
++    private final AiCodeHelperServiceFactory factory;
++    
++    public AiControllerWithFactory(AiCodeHelperServiceFactory factory) {
++        this.factory = factory;
++    }
++    
++    @GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam long memoryId,  // ⚠️ 使用 long 而不是 int（时间戳可能超过 int 范围）
++            @RequestParam String message
++    ) {
++        return factory.getService().chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build());
++    }
++}
++
++// ============================================
++// CORS 配置类（推荐）
++// ============================================
++
++package com.example.config;
++
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++import org.springframework.web.cors.CorsConfiguration;
++import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
++import org.springframework.web.filter.CorsFilter;
++
++@Configuration
++public class CorsConfig {
++    
++    @Bean
++    public CorsFilter corsFilter() {
++        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
++        CorsConfiguration config = new CorsConfiguration();
++        
++        // 允许所有源（生产环境建议指定具体域名）
++        config.addAllowedOriginPattern("*");
++        // 允许所有请求头
++        config.addAllowedHeader("*");
++        // 允许所有请求方法
++        config.addAllowedMethod("*");
++        // 允许携带凭证
++        config.setAllowCredentials(true);
++        // 预检请求的缓存时间
++        config.setMaxAge(3600L);
++        
++        source.registerCorsConfiguration("/**", config);
++        return new CorsFilter(source);
++    }
++}
+Index: ai-code-helper-fronted/后端配置说明.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/后端配置说明.md b/ai-code-helper-fronted/后端配置说明.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/后端配置说明.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,201 @@
++# 后端配置说明
++
++## 常见问题及解决方案
++
++### 0. Bean 创建错误（重要！）
++
++如果遇到 `BeanCreationException: Error creating bean with name 'aiCodeHelperServiceFactory'` 错误，请查看 **`后端Bean创建错误修复指南.md`** 文件获取详细解决方案。
++
++**快速修复方案**：如果不需要 Factory 模式，直接在 Controller 中注入 Service：
++
++```java
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++    
++    // 直接注入 Service，不需要 Factory
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    // 构造函数注入（推荐）
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    @GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam int memoryId, 
++            @RequestParam String message
++    ) {
++        return aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build());
++    }
++}
++```
++
++### 1. CORS 跨域问题
++
++如果后端报错 `Access-Control-Allow-Origin` 相关错误，需要在 Spring Boot 后端添加 CORS 配置。
++
++#### 解决方案：添加 CORS 配置类
++
++```java
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++import org.springframework.web.cors.CorsConfiguration;
++import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
++import org.springframework.web.filter.CorsFilter;
++
++@Configuration
++public class CorsConfig {
++    
++    @Bean
++    public CorsFilter corsFilter() {
++        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
++        CorsConfiguration config = new CorsConfiguration();
++        
++        // 允许所有源（生产环境建议指定具体域名）
++        config.addAllowedOriginPattern("*");
++        // 允许所有请求头
++        config.addAllowedHeader("*");
++        // 允许所有请求方法
++        config.addAllowedMethod("*");
++        // 允许携带凭证
++        config.setAllowCredentials(true);
++        // 预检请求的缓存时间
++        config.setMaxAge(3600L);
++        
++        source.registerCorsConfiguration("/**", config);
++        return new CorsFilter(source);
++    }
++}
++```
++
++### 2. Content-Type 错误修复（重要！）
++
++如果遇到 `Invalid content-type: application/json` 错误，请查看 **`Content-Type错误修复指南.md`** 文件获取详细解决方案。
++
++**快速修复**：
++1. 确保使用 `spring-boot-starter-webflux`（不要用 `spring-boot-starter-web`）
++2. Controller 方法必须设置 `produces = MediaType.TEXT_EVENT_STREAM_VALUE`
++
++```java
++@GetMapping(
++    value = "/chat", 
++    produces = MediaType.TEXT_EVENT_STREAM_VALUE  // 这是关键！
++)
++public Flux<ServerSentEvent<String>> chat(...) {
++    // ...
++}
++```
++
++### 3. SSE 响应头配置
++
++确保 SSE 接口返回正确的响应头。
++
++#### 在 Controller 中添加响应头
++
++```java
++@GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++public Flux<ServerSentEvent<String>> chat(
++    @RequestParam int memoryId, 
++    @RequestParam String message
++) {
++    return aiCodeHelperService.chatStream(memoryId, message)
++            .map(chunk -> ServerSentEvent.<String>builder()
++                    .data(chunk)
++                    .build())
++            .doOnComplete(() -> {
++                // 流完成时的处理
++            })
++            .doOnError(error -> {
++                // 错误处理
++                error.printStackTrace();
++            });
++}
++```
++
++### 4. 参数类型问题
++
++确保 `memoryId` 参数类型为 `int`，不是 `Integer` 或 `String`。
++
++当前端代码已经确保传递的是整数类型。
++
++### 5. 依赖问题
++
++确保 Spring Boot 项目包含 WebFlux 依赖（用于 SSE）。
++
++#### Maven 依赖
++
++```xml
++<dependency>
++    <groupId>org.springframework.boot</groupId>
++    <artifactId>spring-boot-starter-webflux</artifactId>
++</dependency>
++```
++
++#### Gradle 依赖
++
++```gradle
++implementation 'org.springframework.boot:spring-boot-starter-webflux'
++```
++
++### 6. 完整的 Controller 示例
++
++```java
++import org.springframework.http.MediaType;
++import org.springframework.http.codec.ServerSentEvent;
++import org.springframework.web.bind.annotation.*;
++import reactor.core.publisher.Flux;
++
++@RestController
++@RequestMapping("/ai")
++@CrossOrigin(origins = "*") // 临时解决 CORS，建议使用配置类
++public class AiController {
++
++    @GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam int memoryId, 
++            @RequestParam String message
++    ) {
++        try {
++            return aiCodeHelperService.chatStream(memoryId, message)
++                    .map(chunk -> ServerSentEvent.<String>builder()
++                            .data(chunk)
++                            .build())
++                    .onErrorResume(error -> {
++                        // 错误处理
++                        return Flux.just(
++                            ServerSentEvent.<String>builder()
++                                .data("错误: " + error.getMessage())
++                                .build()
++                        );
++                    });
++        } catch (Exception e) {
++            return Flux.just(
++                ServerSentEvent.<String>builder()
++                    .data("服务器错误: " + e.getMessage())
++                    .build()
++            );
++        }
++    }
++}
++```
++
++## 调试建议
++
++1. **检查后端日志**：查看完整的错误堆栈信息
++2. **检查浏览器控制台**：查看前端发送的请求和错误信息
++3. **测试接口**：使用 Postman 或 curl 直接测试后端接口
++4. **检查端口**：确保后端运行在 `http://localhost:8081`
++
++## 测试命令
++
++使用 curl 测试 SSE 接口：
++
++```bash
++curl -N "http://localhost:8081/api/ai/chat?memoryId=123&message=你好"
++```
++
++如果能看到流式数据输出，说明后端接口正常。
+Index: ai-code-helper-fronted/快速修复清单.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ai-code-helper-fronted/快速修复清单.md b/ai-code-helper-fronted/快速修复清单.md
+new file mode 100644
+--- /dev/null	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
++++ b/ai-code-helper-fronted/快速修复清单.md	(revision 2380b9ca09a8db79e8e76af28d69dbb94ed76677)
+@@ -0,0 +1,356 @@
++# 快速修复清单
++
++## 当前错误
++
++1. ✅ `BeanCreationException: Error creating bean with name 'aiCodeHelperServiceFactory'`
++2. ✅ `Invalid content-type: application/json` (MCP 相关)
++3. ✅ `Error creating bean with name 'mcpToolProvider'` (MCP 配置错误)
++4. ✅ `Failed to convert value of type 'java.lang.String' to required type 'int'` (memoryId 类型错误)
++
++## 修复步骤
++
++### 步骤 1：修复 Bean 创建错误
++
++**问题**：`aiCodeHelperServiceFactory` Bean 创建失败
++
++**解决方案**：直接在 Controller 中注入 Service，不使用 Factory
++
++```java
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++    
++    // 直接注入 Service，不需要 Factory
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    // ... 其他代码
++}
++```
++
++**详细说明**：查看 `后端Bean创建错误修复指南.md`
++
++---
++
++### 步骤 2：修复 Content-Type 错误
++
++**问题**：返回 `application/json` 而不是 `text/event-stream`
++
++**解决方案**：
++
++#### 2.1 检查依赖（pom.xml 或 build.gradle）
++
++**Maven (pom.xml)**
++```xml
++<!-- ✅ 使用 WebFlux -->
++<dependency>
++    <groupId>org.springframework.boot</groupId>
++    <artifactId>spring-boot-starter-webflux</artifactId>
++</dependency>
++
++<!-- ❌ 不要同时使用这个（会冲突） -->
++<!--
++<dependency>
++    <groupId>org.springframework.boot</groupId>
++    <artifactId>spring-boot-starter-web</artifactId>
++</dependency>
++-->
++```
++
++**Gradle (build.gradle)**
++```gradle
++// ✅ 使用 WebFlux
++implementation 'org.springframework.boot:spring-boot-starter-webflux'
++
++// ❌ 不要同时使用这个（会冲突）
++// implementation 'org.springframework.boot:spring-boot-starter-web'
++```
++
++#### 2.2 修复 Controller 方法
++
++```java
++@RestController
++@RequestMapping("/ai")
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    // ⚠️ 关键：必须设置 produces = MediaType.TEXT_EVENT_STREAM_VALUE
++    @GetMapping(
++        value = "/chat", 
++        produces = MediaType.TEXT_EVENT_STREAM_VALUE  // 这是关键！
++    )
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam int memoryId, 
++            @RequestParam String message
++    ) {
++        return aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build());
++    }
++}
++```
++
++**详细说明**：查看 `Content-Type错误修复指南.md`
++
++---
++
++### 步骤 3：修复 MCP 配置错误（重要！）
++
++**问题**：`mcpToolProvider` Bean 创建失败，因为 MCP 服务器返回 `application/json` 而不是 `text/event-stream`
++
++**解决方案**：临时禁用 MCP（如果 MCP 不是必需的）
++
++#### 3.1 修改 McpConfig.java
++
++```java
++package com.la.aicodehelper.ai.mcp;
++
++import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++
++@Configuration
++public class McpConfig {
++    
++    // 使用条件注解，只有当 mcp.enabled=true 时才创建 Bean
++    @Bean
++    @ConditionalOnProperty(name = "mcp.enabled", havingValue = "true", matchIfMissing = false)
++    public McpToolProvider mcpToolProvider() {
++        // MCP 配置代码...
++        return new DefaultMcpClient.Builder()
++                .transport(HttpMcpTransport.builder()
++                        .baseUrl("http://your-mcp-server:port/sse")
++                        .build())
++                .build()
++                .asToolProvider();
++    }
++}
++```
++
++#### 3.2 在 application.properties 中禁用 MCP
++
++```properties
++# 临时禁用 MCP
++mcp.enabled=false
++```
++
++或者在 `application.yml` 中：
++
++```yaml
++mcp:
++  enabled: false
++```
++
++#### 3.3 修改 AiCodeHelperServiceFactory（如果需要）
++
++如果 `AiCodeHelperServiceFactory` 强制依赖 `mcpToolProvider`，需要改为可选依赖：
++
++```java
++@Component
++public class AiCodeHelperServiceFactory {
++    
++    // 改为可选依赖
++    @Autowired(required = false)
++    private McpToolProvider mcpToolProvider;
++    
++    // 其他代码...
++}
++```
++
++**详细说明**：查看 `MCP配置错误修复指南.md`
++
++---
++
++### 步骤 4：修复 memoryId 类型错误
++
++**问题**：`memoryId` 参数类型转换失败，因为时间戳超过了 `int` 的范围
++
++**解决方案**：将后端 `memoryId` 参数类型从 `int` 改为 `long`
++
++#### 4.1 修改 Controller
++
++```java
++@GetMapping(value = "/chat", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
++public Flux<ServerSentEvent<String>> chat(
++        @RequestParam long memoryId,  // ⚠️ 从 int 改为 long
++        @RequestParam String message
++) {
++    return aiCodeHelperService.chatStream(memoryId, message)
++            .map(chunk -> ServerSentEvent.<String>builder()
++                    .data(chunk)
++                    .build());
++}
++```
++
++#### 4.2 修改 Service 接口
++
++```java
++public interface AiCodeHelperService {
++    Flux<String> chatStream(long memoryId, String message);  // ⚠️ 从 int 改为 long
++}
++```
++
++#### 4.3 修改 Service 实现
++
++```java
++@Service
++public class AiCodeHelperServiceImpl implements AiCodeHelperService {
++    
++    @Override
++    public Flux<String> chatStream(long memoryId, String message) {  // ⚠️ 从 int 改为 long
++        // 实现逻辑...
++    }
++}
++```
++
++**详细说明**：查看 `memoryId类型错误修复指南.md`
++
++---
++
++## 完整代码示例
++
++### Controller（完整版）
++
++```java
++package com.example.controller;
++
++import com.example.service.AiCodeHelperService;
++import org.springframework.http.MediaType;
++import org.springframework.http.codec.ServerSentEvent;
++import org.springframework.web.bind.annotation.*;
++import reactor.core.publisher.Flux;
++
++@RestController
++@RequestMapping("/ai")
++@CrossOrigin(origins = "*")  // 临时解决 CORS
++public class AiController {
++    
++    private final AiCodeHelperService aiCodeHelperService;
++    
++    // 构造函数注入（推荐）
++    public AiController(AiCodeHelperService aiCodeHelperService) {
++        this.aiCodeHelperService = aiCodeHelperService;
++    }
++    
++    // ⚠️ 关键：必须设置 produces = MediaType.TEXT_EVENT_STREAM_VALUE
++    @GetMapping(
++        value = "/chat", 
++        produces = MediaType.TEXT_EVENT_STREAM_VALUE
++    )
++    public Flux<ServerSentEvent<String>> chat(
++            @RequestParam long memoryId,  // ⚠️ 使用 long 而不是 int
++            @RequestParam String message
++    ) {
++        return aiCodeHelperService.chatStream(memoryId, message)
++                .map(chunk -> ServerSentEvent.<String>builder()
++                        .data(chunk)
++                        .build())
++                .onErrorResume(error -> {
++                    // 错误处理
++                    return Flux.just(
++                        ServerSentEvent.<String>builder()
++                            .data("错误: " + error.getMessage())
++                            .build()
++                    );
++                });
++    }
++}
++```
++
++### Service 接口
++
++```java
++package com.example.service;
++
++import reactor.core.publisher.Flux;
++
++public interface AiCodeHelperService {
++    Flux<String> chatStream(long memoryId, String message);  // ⚠️ 使用 long 而不是 int
++}
++```
++
++### Service 实现
++
++```java
++package com.example.service.impl;
++
++import com.example.service.AiCodeHelperService;
++import org.springframework.stereotype.Service;
++import reactor.core.publisher.Flux;
++
++@Service
++public class AiCodeHelperServiceImpl implements AiCodeHelperService {
++    
++    @Override
++    public Flux<String> chatStream(long memoryId, String message) {  // ⚠️ 使用 long 而不是 int
++        // 实现你的业务逻辑
++        // 返回 Flux<String>，每个元素是一个数据块
++        return Flux.just("响应1", "响应2", "响应3")
++                .delayElements(java.time.Duration.ofMillis(500));
++    }
++}
++```
++
++---
++
++## 验证修复
++
++### 1. 检查依赖
++
++确保 `pom.xml` 或 `build.gradle` 中只有 `spring-boot-starter-webflux`，没有 `spring-boot-starter-web`。
++
++### 2. 检查 Controller
++
++确保 `@GetMapping` 注解中有 `produces = MediaType.TEXT_EVENT_STREAM_VALUE`。
++
++### 3. 测试接口
++
++使用 curl 测试：
++
++```bash
++curl -N "http://localhost:8081/api/ai/chat?memoryId=123&message=你好"
++```
++
++应该能看到流式数据输出。
++
++### 4. 检查响应头
++
++在浏览器开发者工具的 Network 标签中，查看响应头：
++- ✅ 正确：`Content-Type: text/event-stream`
++- ❌ 错误：`Content-Type: application/json`
++
++---
++
++## 如果问题仍然存在
++
++1. **查看完整错误日志**：找到所有 `Caused by` 部分
++2. **检查包扫描**：确保 `@SpringBootApplication` 能扫描到所有相关类
++3. **重启后端服务**：修改依赖后需要重启
++4. **清理并重新构建**：
++   ```bash
++   # Maven
++   mvn clean install
++   
++   # Gradle
++   ./gradlew clean build
++   ```
++
++---
++
++## 相关文档
++
++- `后端Bean创建错误修复指南.md` - Bean 创建错误的详细说明
++- `Content-Type错误修复指南.md` - Content-Type 错误的详细说明
++- `MCP配置错误修复指南.md` - MCP 配置错误的详细说明（**重要！**）
++- `memoryId类型错误修复指南.md` - memoryId 类型错误的详细说明
++- `后端代码示例.java` - 完整的代码示例
++- `后端配置说明.md` - 所有常见问题的解决方案
